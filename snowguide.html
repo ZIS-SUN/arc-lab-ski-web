@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>雪校手册 · ARC LAB</title>
+<link rel="icon" href="data:,"><style>
+*{box-sizing:border-box}body{margin:0;background:#0b1625;color:#f1f7fc;display:grid;min-height:100svh;place-content:center;font:16px/1.7 system-ui,sans-serif}
+main{max-width:38rem;width:90vw;padding:30px}strong{font-weight:750;letter-spacing:.17em;color:#87dbed}
+h1{font-size:clamp(23px,5.3vw,36px);letter-spacing:.01em;line-height:1.35;margin:18px 0}
+p{color:#b7cada}progress{display:block;width:100%;accent-color:#68d8ed;margin:30px 0 12px;height:10px}
+a{color:#93dfef;text-decoration:underline;text-underline-offset:5px}button{background:#71def1;border:0;color:#15243a;font:inherit;padding:6px 18px;margin-right:24px;border-radius:12px;cursor:pointer}nav{margin-top:38px}
+</style></head><body><main>
+<strong>ARC LAB</strong><h1>雪校手册</h1>
+<progress id="bar" value="0" max="32839809" aria-label="图包进度"></progress>
+<p id="state" role="status">正在打开课件，共 32.8 MB</p>
+<nav><button id="again" onclick="location.reload()" hidden>重新载入</button><a href="./#learn">回到双板系统课</a></nav>
+</main><script>
+(async()=>{
+ const parts=[["pages/28a4d38dd825762a2d3967.bin","28a4d38dd825762a2d39677426dac8304d219b843dbd8a9e40de7deba033826d",6432390],["pages/fd701f3f191123d06f7620.bin","fd701f3f191123d06f7620df26f7849314a635d495681a475be6b8c945d0f1a4",6484575],["pages/8046caad1bae518a5ea629.bin","8046caad1bae518a5ea6296511adf2411498f071c161ea45a7abbf426db01703",6484694],["pages/768d12ca70941ddc1fb9e3.bin","768d12ca70941ddc1fb9e314bda5f3c658c003321c431b375e908cc4538aff39",6484668],["pages/a5dfb952b1f91d07aafd8f.bin","a5dfb952b1f91d07aafd8f3c092143e11bcddbbf39383134622bca1d943a455c",6484714],["pages/ad0d68dd690b35886dcf34.bin","ad0d68dd690b35886dcf344597eeba6551e03910a16be9caf4ca268f844cf982",468768]],bar=document.querySelector('#bar'),status=document.querySelector('#state');
+ let i=0,done=0;
+ const decoded=new Array(parts.length);
+ try{
+  if(!globalThis.DecompressionStream||!globalThis.crypto?.subtle)throw Error('请用支持 HTTPS 和数据解压的新版浏览器打开。');
+  async function read(){
+   while(i<parts.length){
+    const index=i++,[path,expected,size]=parts[index];
+    const res=await fetch('./'+path,{mode:'same-origin',credentials:'same-origin',cache:'force-cache'});
+    if(!res.ok)throw Error('未能读完课件，请确认网络后重试。');
+    const body=await res.arrayBuffer();
+    const fingerprint=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',body)),c=>c.toString(16).padStart(2,'0')).join('');
+    if(fingerprint!==expected||body.byteLength!==size)throw Error('文件校验未通过，请重新载入。');
+    const bytes=new Blob([body]).stream().pipeThrough(new DecompressionStream('gzip'));
+    decoded[index]=await new Response(bytes).arrayBuffer();
+    done+=size;bar.value=done;
+    status.textContent='已校验 '+(done/1e6).toFixed(1)+' / '+(bar.max/1e6).toFixed(1)+' MB';
+   }
+  }
+  await Promise.all([read(),read(),read()]);
+  const files=new Blob(decoded,{type:'text/html;charset=utf-8'});decoded.length=0;
+  const page=await files.text();
+  document.open();document.write(page);document.close();
+ }catch(e){status.textContent=e.message||'课件加载中断，请稍后重试。';document.querySelector('#again').hidden=false}
+})();
+</script></body></html>
