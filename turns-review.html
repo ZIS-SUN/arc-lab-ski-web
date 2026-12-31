@@ -1,42 +1,1928 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>逐弯观察台 · ARC LAB</title>
-<link rel="icon" href="data:,"><style>
-*{box-sizing:border-box}body{margin:0;background:#0b1625;color:#f1f7fc;display:grid;min-height:100svh;place-content:center;font:16px/1.7 system-ui,sans-serif}
-main{max-width:38rem;width:90vw;padding:30px}strong{font-weight:750;letter-spacing:.17em;color:#87dbed}
-h1{font-size:clamp(23px,5.3vw,36px);letter-spacing:.01em;line-height:1.35;margin:18px 0}
-p{color:#b7cada}progress{display:block;width:100%;accent-color:#68d8ed;margin:30px 0 12px;height:10px}
-a{color:#93dfef;text-decoration:underline;text-underline-offset:5px}button{background:#71def1;border:0;color:#15243a;font:inherit;padding:6px 18px;margin-right:24px;border-radius:12px;cursor:pointer}nav{margin-top:38px}
-</style></head><body><main>
-<strong>ARC LAB</strong><h1>逐弯观察台</h1>
-<progress id="bar" value="0" max="103929273" aria-label="图包进度"></progress>
-<p id="state" role="status">正在打开课件，共 103.9 MB</p>
-<nav><button id="again" onclick="location.reload()" hidden>重新载入</button><a href="./#learn">回到双板系统课</a></nav>
-</main><script>
-(async()=>{
- const parts=[["pages/63fe52ca2f8b619afcb99e.bin","63fe52ca2f8b619afcb99ed292db6f8def43147430dcc0dd7bafd6a0b903fe4e",6438783],["pages/356469d76a99328d74c465.bin","356469d76a99328d74c4657794aa51dd934e33d038f6f8e90630d91161712b94",6486836],["pages/2f1b9bbeeb38aaa458ec43.bin","2f1b9bbeeb38aaa458ec43e5e1ab13bcfb56397724b4ceddd7d5e5d600c54cec",6486644],["pages/b89bf8aaf10078f171bb18.bin","b89bf8aaf10078f171bb18e409c61a6a3e5987d5d79c56cf7060e2d88af75d2d",6486684],["pages/d2908c796a68569583a5ff.bin","d2908c796a68569583a5ff7ebf349ddfd0503e814464c955ba44df679979dc1d",6487064],["pages/ac4f97e3820aea9d9bd3be.bin","ac4f97e3820aea9d9bd3beaa4206407d216bc79d0aa63bf78b6d7810612d2060",6486755],["pages/8297c3a9dae0d73ba9a764.bin","8297c3a9dae0d73ba9a7644f2caf843a0f0a1cdc3cc72820a2dccf18806874c9",6484645],["pages/aabe44c4dabdd016e0a33c.bin","aabe44c4dabdd016e0a33cec1ef2dd82bdc1b64909d01c93d5354e63b1bd6e3f",6483673],["pages/55388d82da300d38e186dd.bin","55388d82da300d38e186dd41b22626e9b73038435055d644d9e767610ae796b7",6483275],["pages/770086e59de8407c912d7e.bin","770086e59de8407c912d7edf6786153c97cfccbd0d99e9e6b51b2e08e6506058",6483902],["pages/54fd1f4f0df849c9c61730.bin","54fd1f4f0df849c9c61730b5161291f13469bbabb2d3bd2b3ceb4fe2557173ea",6486833],["pages/52aea3022ecae97b230bdb.bin","52aea3022ecae97b230bdb381a0f3a47f8731eb5cb3e433cfe362745f299a828",6486897],["pages/127a0b09b87f667b11680f.bin","127a0b09b87f667b11680f22f89ac6f2d4e590c9cb7a5124df550d30f9f64c50",6487124],["pages/66d7217adad955ccf64b71.bin","66d7217adad955ccf64b71c721b9e616bbaf351effb35cd8ef0fcb5d6ddc108b",6486773],["pages/bf9111530e7f7e2f1ac222.bin","bf9111530e7f7e2f1ac22294457515f34e11fe25c47b8da3e996b6af1fe506df",6486850],["pages/506bffd3868acb422fb6d7.bin","506bffd3868acb422fb6d7d08323ebdefab43210675c0b11ce4439b5c147c691",6486278],["pages/9eb247a33946e0c6e9871e.bin","9eb247a33946e0c6e9871ef996029eae3d2249222c9fc568c13c058c05128261",200257]],bar=document.querySelector('#bar'),status=document.querySelector('#state');
- let i=0,done=0;
- const decoded=new Array(parts.length);
- try{
-  if(!globalThis.DecompressionStream||!globalThis.crypto?.subtle)throw Error('请用支持 HTTPS 和数据解压的新版浏览器打开。');
-  async function read(){
-   while(i<parts.length){
-    const index=i++,[path,expected,size]=parts[index];
-    const res=await fetch('./'+path,{mode:'same-origin',credentials:'same-origin',cache:'force-cache'});
-    if(!res.ok)throw Error('未能读完课件，请确认网络后重试。');
-    const body=await res.arrayBuffer();
-    const fingerprint=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',body)),c=>c.toString(16).padStart(2,'0')).join('');
-    if(fingerprint!==expected||body.byteLength!==size)throw Error('文件校验未通过，请重新载入。');
-    const bytes=new Blob([body]).stream().pipeThrough(new DecompressionStream('gzip'));
-    decoded[index]=await new Response(bytes).arrayBuffer();
-    done+=size;bar.value=done;
-    status.textContent='已校验 '+(done/1e6).toFixed(1)+' / '+(bar.max/1e6).toFixed(1)+' MB';
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pOi44+bMvKXluwwHUvZvvdFXNbryPlhXB/Tjq/hCWic=' 'sha256-nUkvgsSrxK/lC6xv6YILn/wHrh0Bx+iJcrUt7E+IFwI=' 'sha256-zYkvHgdnwuCgNakxCD2Bx6RY63aHME5KgAQaBsK8HjU=' 'sha256-H485BN7pbRM6RmI9bX4ncQ+fH9fclzBEPhCbeJ0MFSY=' 'sha256-ytg9qYI/TwWk2l0Dc4ickyLHjSD68dHDIzqEbuYtYmg=' 'sha256-qu/BPHts/Xbp3zIgdybLWtXjiHVdNNvJn8SefJLc8Bs=' 'sha256-AxvpPBHkyxP22PDHngucWwgszXEdUPHZni3uPsaNr4U=' 'sha256-ZS8jy+Z9w+BC8DUsKCM709ALoVf6YxpSMdZMYYbKLiM=' 'sha256-H5KUNBPJjcEE+iF4ct25CvdMTsY91CilNTU4oqYaBOE=' 'sha256-Vvdxkkp9WAsdPZjFOcsIzq//cn2rA0Pa6ophOshW8GA=' 'sha256-QW71YtgBoeTX2u3eszKUw/VwAyYygEC7CLVdd0CM090=' 'sha256-RKzZbTaXrtoOhGpaXS6m+69oE5td/egR+ZnVoCbB5I0=' 'sha256-3oUNETMnxnlsNiR2RBA/J9GlnZIQ7EqVsCWtVF8m0BQ=' 'sha256-laiapDTB54TfmTkXnJpzfy3TTtfaqZRtsygeHBGvfEE=' 'sha256-cyZX0mvaR33lT/sRMWrzfuSQOuVRpdaC1LYfxcYF894=' 'sha256-qgzGR2XHBTxEDHLJExYzL6LhNzEbRwICsvIQlVWHMOA=' 'sha256-UbGxZ8VdoYTgHRdPrBv91skW31smKL9CiB/iAUNYeYY=' 'sha256-2RPzndQ1rwu5FStBmqowELkODnb2EV4htQLM8K+1OzE=' 'sha256-zcjCzdwK2bXq4/hGjVr0Taf1yCJdvbnFQQHsHVmLVa8=' 'sha256-Vuo8IvCysARW6vsi5fM6xqgLiZw+j3PfwrfGMBUtYOw=' 'sha256-LQLR14EjOUG0m6/ytX5WuMozfXimGLEVmn61FeHCimY=' 'sha256-1NPAAbYzQvKyFjUgiGXBmXb0DSp4wcGXIvpBWiru9xw=' 'sha256-HHBZZ3oTAn1wAhyAL/+duNYIxSUAtAb9iev8PQ1FMe0=' 'sha256-1yZkTwENOmYrpF2aiYXr+yWqHyudeZaXGV7eTk5+Ilo=' 'sha256-zqUy6fbTBfHpfilkPCugLLDZZyCbnxIPsLzgrEcAeTM=' 'sha256-2SsmrpNAtnwJtk/ycDACdidnGwmOE+PfAHMiDiZa8CE=' 'sha256-kKZvWr1JIHRmxe9tQXrzbQReCgOvEEvu1BjOToKYKSM=' 'sha256-GSV0AyWmBRh+Q82OtKyABGG+tPvGNel4ey2SQc0bJTc=' 'sha256-TmLypLxQT4Ld/4mf1sWwH2Ecs1p036fOwz55O0iMqhY=' 'sha256-FbviyCqBiYHKvj0DrMl1yey6WkvY1FRY2r2c1x9jFvc=' 'sha256-58aW7dhi6eoEQ/ykwV55kUWJV9/iB6LrXX7B7Q53foE=' 'sha256-9+oUgfAJZ3ci3oKPI/Yec7HBFVHW6h3oxXFjB+nfLAI=' 'sha256-M1PfAIEMhXHe1H7sgedfnzhIm8TxJd6lwZc1Ks46zHg=' 'sha256-uoCZ4/4FigNc8+DbKM0Uwdh5BxfX5x377+c+ihvap6w=' 'sha256-z8/H5tEKiOndxRw5Wz2FxQ0K2ffO5SLIe7dLnh/TD6A=' 'sha256-mv2PZJa2mNYFRNCm3lhuontvkv8CWcIesDTKQadwdMg=' 'sha256-t4DhtL4/WyAtgTaePQhuRxUWsR6PP2xSzT01ZY6hgBk=' 'sha256-1qbZKyITht9e9yqvhk7itaeH72yINEBU0x0yF2U1O5w=' 'sha256-IGJUt8h9FwSv7seksP1OlJqIPwZwFfTV9IdSeeJxx78=' 'sha256-S/fYih4Jqcf9rkYbNt435FhSVW3Wn2BXk/J/GcRUXCk=' 'sha256-MQ/+q9S9fP03PorXsnaxewAOt2Gm4RpWFSGlrKvj3TY=' 'sha256-lLJzZ/h9/wc9r1mHidMZPHjw21/iUWMXlLihGVgvkqE=' 'sha256-bpybPztTdgv8GCuB2Al05T+36uvIcS7GsvEEa8MGLtk=' 'sha256-d5P1n5V4PokcKzReNN6xSoowdlCMaz3GNT/+Js2iunE=' 'sha256-gYgOKwquygt/uGID5kVScWbDHD0ZQJyvsu2LYL0znFM=' 'sha256-FoneP6Kjctsq+G/vpE1T2r39mgljBsh6F5RtR9RaBww=' 'sha256-vCql42xvbuSggU6Nw7b4zo/O8tfgo50EF2HSpsi1wg0=' 'sha256-WOLHZKPfat4Xpg57Loa8+C2fDb8dHkqPpOE3s6w8QH8=' 'sha256-EHRwOU0ww3Obp2owrvGoesavq9ZCbpiTmX0YhOPblzg=' 'sha256-pZ0K8TaVoJYw3qgBoSSs9TAwd8+x9c0mAz2S9YvSons=' 'sha256-fLCqE//RNUuHZd+HExWi4p4cK4SUQWhKEapbLu/6KYk=' 'sha256-HJV3nkhvIBxw/ANl46rO/58jH7ZB2fsBsHwm3hGAzQU=' 'sha256-0oUVe9qsVJJlGSIHU3ssgavL4O4ds/99GoFSuX7oyPw=' 'sha256-3/67D1Gesnt6ZZDdyr0QfqYcI2VhU1AZc77uFFvH3Os=' 'sha256-izLILCeSynJ8XpdTVkz8IFrOqL9P2adufi5DRVbGexo=' 'sha256-ix1Ap5ut6nf5Ta++3RlQWUY4xNOPfw5enehVMxNhFxw=' 'sha256-1WbGnN79ebPSV/71DqodksRabd/lQc7avJCwwg1g+CI=' 'sha256-togG8GGnZ6z1prPffM9TYwSH4ZU93z/lbxHQWRs4zG0=' 'sha256-8nB8fEvD0pAFcu/c7AsIxTftDa6PaKUNGhnANI+4Izk=' 'sha256-ts/DBIuRh/GhEGwjXBnJjuCUbZLkPxHnOOeLmBX4L1I=' 'sha256-Ri2aq6TMQCIp+D38yBkxmlENT6MwW3dazch9RlW5RlA=' 'sha256-EdI6dWELLOOr/9SXyPT7i7Y7PcW4gfJBCnT5xPKccVA=' 'sha256-VQ2Hhk7CgW91YWUwgQbwcr3hE4Hw4DcsigJcUBomDzc=' 'sha256-NNDjNfo2C+9mz1LVMLglalUbKKcxUj+Hb0XYZIPofDU=' 'sha256-4mEbfzQYa/t19mH9MDzZjbL+xcBff7/HtO5M8BBFrMQ=' 'sha256-mHb8b7m0GG5DJtwPc+keMmIfVxHEh1NKalCaKJKzyL4=' 'sha256-qB1fmhJ5Z2RgTC37ZFulZsX5LYK+gvo5cYmVOltCpPU=' 'sha256-zrX44wgg8Y4Edf0OpsL9PcBSTXmuwA8slTJKTxslbl4=' 'sha256-3IdpLEbG684Ff2RTB0FszCYlJcWN6ncau8JCUweZ4Y8=' 'sha256-oDZmtPLEBuwsDNifdLJ9MMJPEBCHbQXBFrT84UQNroY=' 'sha256-1VJiEwtAXhxNE990S0BOODkj6X8F6gPjhjFDqsUjodc=' 'sha256-bsMD0DDCtOwD5kQMjelIJv7AB1Izokw5+lKsHHaXbsA=' 'sha256-jM73/R62muLumuZGP8pz0nLSTyjHkNSCYzDIQGUUy6o=' 'sha256-oEcCyBGo2JZ+Vt35lP5c8J6ophohGcwo7YovPXswfbQ=' 'sha256-FOyCo0BU/1f3/azvzY5V175mP7lPZkiIdkQxDVynvog=' 'sha256-tkKaTpDP4KLaVkhx//zAJR/eSAv6F8PExDgeV3LlbKs=' 'sha256-rk5BgT6UQigIYwIv3/UIgOQ7OFELJ2gnjrup0S1jFRM=' 'sha256-/2yBL/7KW6hdgOA+JNasw2yP5HhYRAL6gISAiDlxrE4=' 'sha256-D2aDsWhLsB/zo1FnB0wkODOYpI9eGPjtn9V8tEVeDWE=' 'sha256-MFaAnGXxpd17iLESVjVlzn1FAYT+/iqIlR+rrXG/qcg=' 'sha256-QMnO1MGA3YHm7pgM8MvMhowdeMdsGW2/wOzrZZNviR0=' 'sha256-sbvHZQe7HzC+HWWOyGUlkdLERZYxiUrFFzZ4j4GaKks=' 'sha256-pderk35wbaPA4js56pRblpO35RGviZaSThEtXI4tDO4=' 'sha256-dIG6GtqoNmsR1Ousadp5iSTdueWG3vZ0emUukdEQ+Qk=' 'sha256-Soi0sBp/wU7AHWyO7LX7VKLZdyz7grThvWEaRE6msr0=' 'sha256-dxGjCvEAkW0B3iyVwXTEmXFoc3Sb3RiR6rJ7waOFlzg=' 'sha256-aWldTm2lXmbW6x4Bct8803PXdIBFeT/eTD0/9ZZAVSI=' 'sha256-a0W5+vk0/YQFHgHiGA7Q0B6wJO/tvXEsT+DIZNqWG1U=' 'sha256-gGWqH1EFuQJnnyMuOm5yV2BMVoIj12fiVxOSQLT+KIs=' 'sha256-nmzon20LvN2vV8rdjptOcJLAbU7PVjQUCge40gpQsNU=' 'sha256-6rCo7kiFDD7jnj7rFRNXXOjfibHZSi5Qcobc/kgAP6Y=' 'sha256-tTmwWuQsyYLyp2iL7XavZQ3N6cqHr5Xbs6Kfinnq92U=' 'sha256-Ta0CaWAhsNfobtGXrXizw20v/UtuFp7/QJxAXIgkUec=' 'sha256-2HnyTC6qO+2P0XRgZSjShit4O258mAG5V7W4AP9/zEA=' 'sha256-+9/cwfR06lJ4yM90TH8xVxCYbwY+wsS7SHLVCFeLuMc=' 'sha256-81aPdlJy0WOtuALVF90kRG/Vudhw5oN9GkaGNjwh8ao=' 'sha256-X3Eys/ajVib/PiA2PcDbFAd6sSWolDsPoGGu0K3z1Ww=' 'sha256-7dtDgfdWKMYWRg4Ylh+tMkKE7o9rqVspiZrBMrd5x4U=' 'sha256-1m+9Mvnqe7BSXoeavZhtXKib+cdn2EmjdDuF1Fc1NSQ=' 'sha256-b8XuIxb7vchnDrNR2Pi0R9hoKmGvmU9ldxyrpgHTnP8=' 'sha256-bW7clnQ59HVw476yAy36NIAjB9fveRql/OjJOrgMaXI=' 'sha256-hX9H2eN78TqwxVGIbZbAC5wEe/jA1pKfJUKPsak4T2k=' 'sha256-CVTJA/OCw/Y5AzUtQOzgUkF46ikjppTyubSsCWhxmVs=' 'sha256-BgL+8qSEf1J9SYWcegAzIik1/1z2KIQwFTsB/SI3dvs=' 'sha256-71O3yjC9jQ1op+On7V2a8EtemSisTGROL4Zixz04HIE=' 'sha256-v/v7LqMpVWcrD4/h47omBHFzYAWwGQIbCxwRSb4jFXI=' 'sha256-c1taudKwvq+zMcxhUpw3UCRMfufq6tEJeajmpmWGpRw=' 'sha256-fGaHaiAZzDFBN/IGJfQpyuyQdf1YChUkGHbkdBUYYJ4=' 'sha256-IUjXYPbFG42oNCOmxRqhTSYTtnIpIedBrd0LyegH5gk=' 'sha256-2uQv/FG2V5bnU58e9V0MWRvwVRC1uTAJG25YaC2A82s=' 'sha256-ehratB41xzskqO9EKXX+of6TN0vadK9o3ZVf5KSsKrk=' 'sha256-iD3LrID3pGIVQZ+vpe4tSi0WEzZ3WW01+EyhumtSge8=' 'sha256-iw5MdDkAk29zrqqW1S65ws4mFmbM/PGdf59yAhckWp0=' 'sha256-jivLLkfiONBOTcwjo866UuAgCAs8PGF9/I84I2vigNg=' 'sha256-RbcFJcOeXe7sMp3Vfm1bj4+bl62WzD1d6CMhsJ2rIAY=' 'sha256-KjwvVxAV5+bWA5M4lwTfrVcTeJ4gYAAsjSBZxmlK2r8=' 'sha256-QjUEoTg2wNuiIzFnLp9+PkAOEs/C9+GPBuUWJ3n3x40=' 'sha256-XJ/8/rjFFHPnmd9g2cmTvRmSqDklhMbgwk257h2ajUY=' 'sha256-aKwGtpY2upWDkW5FsqDfQS6z5+NqfL6mtEJcvZRZ10E=' 'sha256-Kq3D88z/+1Jvhtwzsu/fYgIK5blNfewxGYcwfDOsQK0=' 'sha256-X4WZUMZwOtDd7chwkwR3xVPDD6WHZTcldHSvDgcejXk=' 'sha256-XwM/ZMfflJZBRzhsdER9DpWpP4cd3UfxLHo+P0gdPeY=' 'sha256-uSVOj01VZJs118yzRWZsnrPh8TwqvHHL2fwuPY8RxsY=' 'sha256-uViYw3jL1sR3QurdEYCWpdOMhDOcifCDA9SFv2vLax0=' 'sha256-ovQahBnPEtBldkxghvSyBnEYbJCndIl0645WXtHrFHE=' 'sha256-lpGe3f6igMSApl/BAPjAdLBQ8OCuTAif3L2kzN+cz3I=' 'sha256-AE516QZp0r643yTanPdjbVcxyuq1kHad+EAOHQ56WT4=' 'sha256-akQSrQpBl4DAqT4g+lgXjmyu5bKn77AIlnj6ibF0RvY=' 'sha256-LrL814vfYvMJw5/FJYkLP4UO5C/G7i0g3LYi75JktnE='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta name="theme-color" content="#081a2a">
+  <title>逐弯观察台 · ARC LAB 4.2</title>
+  <link rel="icon" href="data:,">
+  <style>:root{
+ color-scheme:dark;
+ --base:#081a2a;--desk:#11293e;--ink:#f2f8fd;--mute:#abc3d5;--ice:#8af1ef;--ember:#ffa268;
+ --line:#2c485c;--nav:#0d2235;--shade:#061422;--max:1570px;
+ --pad:clamp(16px,3.8vw,76px);
+ font-family:"Avenir Next","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+ font-size:15px;color:var(--ink);background:var(--base);font-variant-numeric:tabular-nums;
+ -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{min-width:280px;min-height:100vh}
+[hidden],.sprites{display:none!important}
+button,a,textarea,select,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button,a,select{cursor:pointer}
+button,a{display:inline-flex;justify-content:center;align-items:center;gap:7px;border:0;text-decoration:none;
+ background:none;padding:0;white-space:nowrap;transition:color .13s,background-color .13s,border-color .13s;touch-action:manipulation}
+button:disabled{opacity:.39;cursor:default}
+:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+button svg,a svg,label svg,#direction svg{
+ width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+}
+img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.mast{border-bottom:1px solid #274057;background:#0a1e30}
+header,main{max-width:var(--max);width:calc(100% - 2*var(--pad));margin-inline:auto}
+header,.brand,.tools,#routes,.chain,.pick,.stageTop,.saveLine,.entryLabel,footer,.lightTop,.zoom,.lightBottom,.popTitle,.backupButtons{
+ display:flex;align-items:center
+}
+header{min-height:70px;justify-content:space-between;gap:20px}
+.brand{gap:9px;white-space:nowrap}
+.brand>span{font-size:20px;line-height:1;font-weight:810;letter-spacing:-.85px;transform:skew(-6deg)}
+.brand b{color:var(--ice);font-weight:810}
+h1{font-size:18px;line-height:1.2;font-weight:660;padding-left:18px;border-left:1px solid #3c5264;margin-left:9px;letter-spacing:.04em}
+#routes{align-self:stretch;gap:clamp(5px,1vw,18px)}
+#routes button{position:relative;height:100%;padding:0 9px;font-weight:580;color:var(--mute);gap:10px}
+#routes b{height:27px;width:27px;display:grid;place-items:center;border-radius:50%;
+ color:#d6ebfa;background:#244a65;font-size:13px;font-weight:720}
+#routes [aria-pressed=true]{color:#fff}
+#routes [aria-pressed=true] b{background:var(--ice);color:#072a36}
+#routes [aria-pressed=true]::after{content:"";position:absolute;inset:auto 5px -1px;height:3px;background:var(--ice);border-radius:8px 8px 0 0}
+.tools{gap:7px}
+.tools :is(a,button),.popTitle>button,.zoom>button,.lightBottom>button,.chain>button{
+ min-width:38px;height:38px;border-radius:9px;color:#c9dfed
+}
+#backup{border:1px solid #39556a;padding:0 13px;font-size:14px;gap:7px;font-weight:570}
+#backup svg{width:17px}
+#warning{font-size:13px;background:#523627;color:#ffdfc2;text-align:center;padding:10px var(--pad)}
+.overview{display:grid;grid-template-columns:151px minmax(0,1fr) 135px;gap:clamp(12px,2vw,34px);align-items:center;min-height:87px}
+.run{display:grid;gap:2px}
+#routeTitle{font-size:20px;font-weight:670;letter-spacing:-.45px}
+#routeStats{font-size:12px;color:var(--mute);font-weight:520}
+.chain{min-width:0;gap:3px}
+.chain>button{min-width:35px;flex:none}
+#ribbon{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+#ribbon::-webkit-scrollbar{display:none}
+#turns{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));min-width:calc(var(--n) * 48px);width:100%;height:68px}
+#turns button{position:relative;isolation:isolate;height:100%;color:#c2d4df}
+#turns svg{position:absolute;z-index:-1;inset:0;width:100%;height:100%;stroke:#315167;overflow:visible;pointer-events:none}
+#turns :is(svg,path){vector-effect:non-scaling-stroke}
+#turns .lower svg{transform:scaleY(-1)}
+#turns span{position:relative;display:grid;place-items:center;width:32px;height:32px;font-size:13px;font-weight:630;
+ box-shadow:0 0 0 3px var(--base);border:1px solid #3d6179;background:#102b40;border-radius:50%}
+#turns .upper span{top:-11px}
+#turns .lower span{top:11px}
+#turns .complete span{color:var(--ice);border-color:#4ba4ae}
+#turns .flagged span::after{content:"";position:absolute;right:-1px;top:-1px;border-radius:50%;border:2px solid var(--base);
+ background:var(--ember);width:7px;height:7px}
+#turns [aria-pressed=true] span{color:#08323a;background:var(--ice);box-shadow:0 0 0 4px #194451;border-color:transparent;font-weight:770}
+#turns [aria-pressed=true] svg{stroke:var(--ice)}
+#turns button:focus-visible{outline-offset:-3px;border-radius:10px}
+.pick{position:relative;height:40px;width:100%;border:1px solid #385567;border-radius:9px;background:#10283b;color:#ddedfa}
+.pick svg{position:absolute;pointer-events:none;width:16px;color:#a5c5da;left:12px}
+.pick svg:last-child{width:13px;left:auto;right:10px}
+#scope{appearance:none;-webkit-appearance:none;padding:0 24px 0 36px;border:0;background:none;font-size:13px;font-weight:560;
+ font-family:inherit;width:100%;height:100%;border-radius:inherit}
+#scope option{background:#0b1e30}
+.workspace{
+ display:grid;grid-template-columns:minmax(0,1fr) clamp(304px,25vw,368px);
+ gap:clamp(17px,1.8vw,30px);align-items:stretch;
+}
+.screen{display:flex;flex-direction:column;min-width:0;position:relative}
+.stage{width:100%;aspect-ratio:16/9;border-radius:15px;overflow:hidden;position:relative;background:#17354c;isolation:isolate}
+.photos{width:100%;height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);background:#04131f}
+.stage .photos{position:absolute;inset:0;cursor:zoom-in}
+.photos.quad{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:2px}
+.photos.quad.portraitGrid{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,minmax(0,1fr))}
+.field{position:relative;width:100%;height:100%;min-width:0;min-height:0}
+.field img{object-fit:contain}
+.cameraTag,.stamp,#openLarge{position:absolute;z-index:1;display:flex;align-items:center;color:white;
+ backdrop-filter:blur(12px);background:rgba(5,24,42,.74);border:1px solid #dcefff45}
+.cameraTag{top:8px;left:8px;border-radius:7px;height:32px;font-size:13px;padding-inline:12px;font-weight:550}
+.stamp{top:16px;left:16px;font-size:14px;font-weight:590;line-height:1.3;border-radius:8px;padding:7px 12px;pointer-events:none}
+.stage:has(.quad) .stamp{display:none}
+#openLarge{right:15px;top:15px;border-radius:10px;width:41px;height:41px}
+.source{position:absolute;bottom:9px;left:14px;color:white;font-size:10.5px;line-height:1.3;pointer-events:none;
+ text-shadow:0 1px 3px #061a2e,0 0 5px #031c30,0 0 12px #071f32}
+.console{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0}
+.cameras,.transport{display:flex;align-items:center;gap:4px}
+.cameras{padding:4px;background:#142e43;border-radius:11px}
+.cameras button,.transport button{
+ min-height:37px;color:#bcd4e5;font-size:14px;line-height:1.2;padding-inline:clamp(11px,1.5vw,22px);border-radius:8px;font-weight:580
+}
+.cameras button[aria-pressed=true]{background:var(--ice);color:#092a38;font-weight:700}
+.cameras svg{width:15px}
+.transport{gap:7px}
+.transport button{height:41px;background:#10283b;border:1px solid #345266;padding-inline:clamp(10px,1vw,17px);color:#e6f2fa}
+.transport svg{width:16px}
+#phases{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(7px,.9vw,13px)}
+#phases button{position:relative;display:grid;isolation:isolate;grid-template-rows:auto 1fr;width:100%;min-width:0;gap:7px;
+ color:#bdd2e4;align-content:start;justify-content:stretch;text-align:left}
+#phases img{aspect-ratio:16/9;object-fit:cover;border-radius:10px;filter:brightness(.78);outline:2px solid transparent;outline-offset:-2px}
+#phases button[aria-pressed=true]{color:var(--ice)}
+#phases button[aria-pressed=true] img{filter:none;outline-color:var(--ice)}
+#phases button>span{display:flex;align-items:baseline;gap:4px;justify-content:space-between;padding-inline:3px}
+#phases strong{font-size:14px;font-weight:560}
+#phases small{font-size:12px;font-weight:480;color:var(--mute)}
+#phases i{position:absolute;right:5px;top:5px;width:22px;height:22px;border-radius:50%;display:grid;
+ place-items:center;background:#092034df;color:#b8deef}
+#phases i:empty{display:none}
+#phases i[data-status=需调整]{color:var(--ember)}
+#phases i[data-status=已看过]{background:var(--ice);color:#001a2a}
+#phases svg{width:15px;height:15px}
+.desk{
+ min-width:0;display:flex;flex-direction:column;padding:clamp(18px,1.8vw,29px);
+ border-radius:15px;background:var(--desk);border:1px solid #284257;
+}
+.stageTop,.entryLabel,.saveLine,#ledger,footer,.lightTop,.popTitle{justify-content:space-between}
+.stageTop{font-size:13px;color:var(--mute);font-weight:540}
+#direction{display:flex;gap:8px;align-items:center;color:var(--ice);font-size:14px;font-weight:620}
+#direction.mirror svg{transform:scaleX(-1)}
+#poseTitle{font-size:clamp(26px,2.25vw,37px);letter-spacing:.01em;font-weight:710;line-height:1.2;margin:17px 0 12px}
+#cue{font-size:clamp(15px,1.12vw,17px);line-height:1.83;color:#e3f0fa}
+.studyLinks{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:20px 0 25px}
+.studyLinks a{border-radius:10px;min-height:46px;padding:0 6px;font-size:14px;font-weight:690}
+#flow{background:var(--ice);color:#052932}
+#free{background:#382f2d;color:#ffb482;border:1px solid #945738}
+.entry{border-top:1px solid #335068;display:flex;flex-direction:column;flex:1;padding-top:19px}
+.entryLabel{margin-bottom:14px}
+h3{font-size:17px;font-weight:650}
+#jump{color:var(--ice);font-size:13px;gap:4px;min-height:28px}
+#jump svg{width:15px}
+#states{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#states button{
+ gap:8px;height:39px;border:1px solid #39596e;border-radius:8px;
+ color:#bad0e0;font-size:14px;font-weight:530;
+}
+#states svg{width:17px;height:17px}
+#states button[aria-pressed=true]{border-color:#7aabbd;color:#e8f5ff;background:#234258}
+#states button[aria-pressed=true][data-state=需调整]{border-color:#cf8052;color:var(--ember);background:#3e302d}
+#states button[aria-pressed=true][data-state=已看过]{border-color:var(--ice);color:var(--ice);background:#123d4a}
+.paper{display:flex;flex:1;flex-direction:column;margin-top:17px;background:#0a2032;border:1px solid #314e64;border-radius:11px;overflow:hidden}
+.paper>label{display:flex;align-items:center;font-size:13px;color:#c7dfef;font-weight:600;gap:7px;padding:13px 14px 0}
+.paper label svg{width:15px;height:15px}
+.paper:focus-within{border-color:var(--ice)}
+#note{flex:1;min-height:74px;width:100%;resize:none;border:0;outline:none;
+ background:transparent;line-height:1.65;padding:9px 14px 6px;font-size:14px;display:block}
+#note::placeholder{color:#91aabe}
+.saveLine{padding:7px 14px 11px;font-size:11px;color:#99b6c9}
+#ledger{width:100%;display:flex;align-items:center;color:#bbd0e0;gap:12px;font-size:13px;min-height:36px;margin:13px 0 -7px}
+#ledger strong{color:#eaf8ff;font-weight:580}
+#ledger svg{width:15px}
+.progress{height:4px;background:#34546b;overflow:hidden;flex:1;border-radius:8px}
+#bar{display:block;height:100%;background:var(--ice)}
+footer{color:#95b3c9;font-size:12.5px;gap:14px;line-height:1.75;padding:16px 0 25px}
+footer button{color:#bee3f3;min-height:28px;font-weight:530}
+#toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);
+ border-radius:12px;padding:12px 18px;z-index:6;max-width:90vw;width:max-content;
+ background:#e8f6ff;color:#0a2032;box-shadow:0 8px 36px #021522aa;font-size:14px}
+.dialogOpen{overflow:hidden}
+dialog{color:var(--ink);padding:0;overscroll-behavior:contain}
+dialog::backdrop{background:#010c17c4;backdrop-filter:blur(4px)}
+.pop{background:#11293e;border:1px solid #34556d;border-radius:20px;padding:24px;width:490px;max-width:calc(100vw - 28px);max-height:88dvh}
+.popTitle{gap:10px;margin-bottom:16px}
+.popTitle h2{font-size:23px;line-height:1.3}
+.pop p,.pop summary,.pop label{line-height:1.75;font-size:14px;color:#c9deec}
+.pop>p+p{margin-top:12px}
+.pop .small{font-size:12.5px;color:#a1bfd1;margin-top:18px}
+.pop details{margin-top:16px}
+.pop summary{cursor:pointer;color:var(--ice);padding:6px 0}
+#sources p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:12.5px;margin-top:12px}
+.keys{background:#0c2133;display:grid;gap:10px;border-radius:9px;margin-top:18px;padding:15px}
+kbd{font-family:inherit;background:#2c475d;border-radius:4px;color:#f6feff;padding:2px 6px}
+#breakdown{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:17px 0 24px}
+#breakdown button{justify-content:start;background:#0c2133;border-radius:9px;min-height:46px;padding:0 14px;color:#ddf4ff;font-size:14px}
+#breakdown button strong{margin-left:auto;font-size:17px}
+#breakdown [data-status=需调整] svg{color:var(--ember)}
+#breakdown [data-status=已看过] svg{color:var(--ice)}
+.backupButtons{gap:10px}
+.backupButtons button,#undo{height:44px;border:1px solid #44657c;border-radius:10px;flex:1;font-size:14px;font-weight:600}
+#export,#commit{color:#061e2e;background:var(--ice);border-color:transparent}
+#undo{margin-top:10px;width:100%}
+#notice,#merge{background:#17212d;border:1px solid #9c6748;color:#ffd4b7;
+ line-height:1.65;margin-top:15px;border-radius:10px;padding:12px;font-size:14px;overflow-wrap:anywhere}
+#merge p{color:var(--ink)}
+#replace{display:flex;align-items:center;gap:6px;margin-top:10px;color:#ffcead}
+#allow{height:19px;width:19px;flex:none;accent-color:var(--ember)}
+#merge .backupButtons{margin-top:14px}
+.viewer{width:100vw;max-width:none;height:100dvh;max-height:none;background:var(--shade);border:none;
+ padding:max(6px,env(safe-area-inset-top)) 0 max(6px,env(safe-area-inset-bottom));overflow:hidden}
+.viewer[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+.viewer>div,.lightTop strong,.lightBottom .cameras{min-width:0}
+.lightTop{padding:2px 18px 8px;gap:10px}
+.lightTop strong{font-size:15px;font-weight:590;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zoom{gap:3px}
+.zoom #resetScale{font-size:14px;min-width:55px}
+.lightArea{display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden;touch-action:none;user-select:none}
+.lightArea.grab{cursor:grab}
+.lightArea.grab:active{cursor:grabbing}
+#bigPhotos{flex:none}
+.lightBottom{gap:24px;justify-content:center;padding-top:9px}
+@media(hover:hover){
+ button:not(:disabled):hover,a:hover,.pick:hover{filter:brightness(1.15)}
+ .tools :is(button,a):hover,.popTitle>button:hover,.zoom button:hover,.chain>button:not(:disabled):hover,
+ .lightBottom>button:not(:disabled):hover,.cameras button:not([aria-pressed=true]):hover{background:#213c53}
+ #states button:not([aria-pressed=true]):hover,#backup:hover,#breakdown button:not(:disabled):hover{border-color:var(--ice)}
+ #turns button:not(:disabled):hover span{border-color:var(--ice)}
+ #phases button:not(:disabled):hover img{filter:none}
+}
+@media(min-width:1180px) and (min-height:850px){
+ .desk{padding-top:30px}
+ .entry{padding-top:24px}
+ .studyLinks{margin:26px 0 29px}
+ #states button{height:44px}
+ #note{min-height:116px}
+}
+@media(max-width:1170px){
+ :root{--pad:22px}
+ header{gap:14px;min-height:64px}
+ #routes{gap:5px}
+ #routes button{padding:0 7px;gap:7px;font-size:14px}
+ .tools{gap:4px}
+ .overview{grid-template-columns:132px minmax(0,1fr) 126px;min-height:80px;gap:15px}
+ #routeTitle{font-size:18px}
+ #phases small{display:none}
+ #phases button>span{justify-content:center}
+ .workspace{gap:15px;grid-template-columns:minmax(0,1fr) 293px}
+ #poseTitle{margin:12px 0 8px}
+ .desk{padding:17px}
+ #cue{line-height:1.65}
+ .studyLinks{margin:15px 0 17px}
+ .studyLinks a{min-height:43px}
+ .entry{padding-top:13px}
+ .entryLabel{margin-bottom:10px}
+ .paper{margin-top:12px}
+ #ledger{margin-top:8px}
+ .cameras button{padding-inline:14px}
+}
+@media(max-width:984px){
+ :root{--pad:17px}
+ .brand>span{display:none}
+ h1{margin-left:0;padding:0;border:0;font-size:17px}
+ .transport button span{display:none}
+ .workspace{grid-template-columns:minmax(0,1fr) 269px}
+ .desk{padding:15px}
+ #direction,.stageTop{font-size:13px}
+ .studyLinks a{font-size:13px;gap:5px}
+ .studyLinks svg{width:16px;height:16px}
+ #cue{font-size:14px}
+ .studyLinks{gap:6px}
+ .overview{grid-template-columns:115px minmax(0,1fr) 122px;gap:8px}
+ .console{gap:7px}
+ .cameras button{padding-inline:11px}
+}
+@media(max-width:850px){
+ :root{--pad:17px}
+ header{min-height:56px;gap:8px}
+ .tools{gap:0}
+ #routes button{padding-inline:5px;font-size:13px;gap:5px}
+ #routes b{font-size:12px;height:23px;width:23px}
+ #backup{padding-inline:8px}
+ .workspace{grid-template-columns:1fr;gap:16px}
+ .overview{min-height:72px;grid-template-columns:minmax(0,1fr) 122px;gap:14px}
+ .run{display:none}
+ .transport button span,#phases small{display:inline}
+ .cameras button{padding-inline:14px}
+ .console{padding-block:10px}
+ #phases button>span{justify-content:space-between}
+ .desk{display:grid;grid-template-columns:1fr 1fr;gap:12px 21px;padding:19px;align-content:start}
+ .entry{grid-column:2;grid-row:1/4;border-top:0;border-left:1px solid #335068;padding:0 0 0 20px}
+ .studyLinks{grid-column:1;margin:0;align-self:start;gap:8px}
+ .stageInfo{grid-column:1;grid-row:1;align-self:start}
+ #cue{font-size:15px}
+ #ledger{grid-column:1;margin:0;align-self:end}
+ #note{font-size:16px}
+ footer{font-size:12px}
+}
+@media(max-width:705px){
+ .tools button span{display:none}
+ #backup{border:0;padding:0}
+ #phases small,.transport button span{display:none}
+ #phases button>span{justify-content:center}
+ .cameras button{padding-inline:12px}
+ .desk{gap:13px 15px;padding:16px}
+ .entry{padding-left:15px}
+}
+@media(max-width:650px){
+ header{display:grid;grid-template-columns:1fr auto;gap:0}
+ .brand{height:52px;gap:6px}
+ .brand>svg{width:28px;height:25px}
+ .brand>span{display:inline;font-size:16px}
+ h1{padding:0 0 0 11px;border-left:1px solid #3c5264;margin-left:5px;font-size:16px}
+ .tools{grid-area:1/2;gap:4px}
+ #routes{grid-column:1/-1;justify-content:space-between;gap:3px;height:44px}
+ #routes button{padding:0 3px 6px;font-size:14px}
+ #routes [aria-pressed=true]::after{left:0;right:0}
+ .chain{gap:0}
+ .chain>button{min-width:28px}
+ #turns{height:62px;min-width:calc(var(--n) * 45px)}
+ #turns .upper span{top:-9px}
+ #turns .lower span{top:9px}
+ #turns span{width:29px;height:29px}
+ .desk{display:flex;padding:17px;gap:15px}
+ .entry{border:0;border-top:1px solid #335068;padding:14px 0 0}
+ .stageInfo,.studyLinks,#ledger{align-self:stretch}
+ .studyLinks a{font-size:14px;min-height:45px}
+ .overview{grid-template-columns:minmax(0,1fr) 110px;gap:5px;min-height:67px}
+ .pick{height:37px}
+ #scope{font-size:12px;padding-left:28px;padding-right:19px}
+ .pick svg{width:15px;left:7px}
+ .pick svg:last-child{right:5px;width:12px}
+ .stamp{top:10px;left:11px;font-size:12px;padding:5px 9px}
+ #openLarge{right:9px;top:9px;height:36px;width:36px}
+ .workspace{gap:15px}
+ .source{font-size:9.5px;left:10px;bottom:7px}
+ .console{gap:6px}
+ .transport{gap:5px}
+ .transport button{width:38px;min-height:38px;height:38px}
+ .cameras{flex:1}
+ .cameras button{flex:1;padding-inline:6px}
+ #phases strong{font-size:13px}
+ #phases img{border-radius:7px}
+ #note{min-height:90px}
+ footer{display:block;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ .lightBottom{gap:6px;padding-inline:7px}
+ .lightTop{padding-inline:11px}
+ .zoom{gap:0}
+ .lightTop strong{font-size:13px}
+ .zoom #resetScale{min-width:44px;font-size:13px}
+ .pop{padding:19px}
+ .popTitle h2{font-size:20px}
+ #breakdown button{gap:5px;font-size:13px;padding-inline:10px}
+ .backupButtons button{font-size:13px}
+}
+@media(max-width:490px){
+ :root{--pad:12px}
+ .stage{border-radius:10px}
+ .stageTop{font-size:13px}
+ .cameras{padding:3px;gap:2px}
+ .cameras button{font-size:13px;min-height:35px;padding:0 3px}
+ .cameras button svg{display:none}
+ .console{padding:9px 0}
+ #phases{gap:6px}
+ #phases button{gap:5px}
+ #phases i{height:16px;width:16px;top:2px;right:2px}
+ #phases svg{height:12px;width:12px}
+ .photos.quad{gap:1px}
+ .cameraTag{top:4px;left:4px;font-size:11px;height:24px;border-radius:5px;padding-inline:7px}
+ .source{font-size:8.5px;bottom:6px;left:7px}
+ .stamp{font-size:11px;top:8px;left:8px}
+ #openLarge{right:7px;top:7px;width:34px;height:34px;border-radius:8px}
+ #poseTitle{font-size:24px;margin:10px 0 7px}
+ #cue{font-size:14.5px;line-height:1.69}
+ .tools{gap:1px}
+ #routes button{padding-inline:1px;font-size:13px}
+ .desk{padding:14px}
+}
+@media(max-width:376px){
+ :root{--pad:10px}
+ .brand>span{display:none}
+ h1{margin:0;border:0;padding:0}
+ #routes button{padding-inline:0;font-size:12px;gap:3px}
+ #routes b{height:21px;width:21px;font-size:11px}
+ .transport button,.lightBottom>button{width:34px;min-width:34px}
+ .lightBottom{gap:3px}
+ #phases{gap:4px}
+ #phases strong{font-size:11.5px}
+ .studyLinks a{font-size:13px}
+ .cameras button{font-size:12px;padding:0 2px}
+ .pop{padding:15px}
+ .popTitle h2{font-size:19px}
+ #breakdown{gap:6px}
+ #breakdown button{font-size:12px;padding-inline:7px}
+ #breakdown svg{width:15px}
+ .backupButtons{gap:6px}
+ .backupButtons button{gap:4px;font-size:12px}
+}
+@media(max-height:485px) and (orientation:landscape){
+ .lightTop{padding-block:0 3px}
+ .lightBottom{padding-top:4px}
+ .lightTop strong{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>#packet-state{position:fixed;left:50%;bottom:max(env(safe-area-inset-bottom),14px);max-width:calc(100% - 24px);transform:translateX(-50%);background:#092639f2;color:#fff;box-shadow:0 6px 22px #06152d22;font:500 14px/1.5 system-ui;border-radius:12px;z-index:80;padding:10px 17px;pointer-events:none}#packet-state button{color:#7cf5eb;cursor:pointer;padding:3px 9px;font-size:14px;border-radius:8px;pointer-events:auto;background:#14374b;border:1px solid #7cf5eb57;margin-left:9px}#packet-state[hidden],#packet-state button[hidden]{display:none!important}img[aria-busy=true]{opacity:0}</style><meta name="robots" content="noindex,nofollow"></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+ <symbol id="ic-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3Z"/></symbol>
+ <symbol id="ic-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M9 9a3 3 0 0 1 6-.2c0 2.6-3 2.4-3 5m0 3h.01"/></symbol>
+ <symbol id="ic-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+ <symbol id="ic-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+ <symbol id="ic-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+ <symbol id="ic-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+ <symbol id="ic-next" viewBox="0 0 24 24"><path d="M4 6l7 6-7 6M12 6l7 6-7 6"/></symbol>
+ <symbol id="ic-backup" viewBox="0 0 24 24"><path d="M3 4h18v4H3zM5 8v12h14V8m-9 4h4"/></symbol>
+ <symbol id="ic-save" viewBox="0 0 24 24"><path d="M3 4h14l4 4v12H3zM7 4v6h9V4m-8 16v-6h8v6"/></symbol>
+ <symbol id="ic-export" viewBox="0 0 24 24"><path d="M3 15v5h18v-5M12 3v12m-5-5 5 5 5-5"/></symbol>
+ <symbol id="ic-import" viewBox="0 0 24 24"><path d="M3 15v5h18v-5M12 15V3m-5 5 5-5 5 5"/></symbol>
+ <symbol id="ic-full" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5M3 15v5h6m6 0h6v-5"/></symbol>
+ <symbol id="ic-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+ <symbol id="ic-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm-9 5 9 5 9-5m-9 5v10"/></symbol>
+ <symbol id="ic-ride" viewBox="0 0 24 24"><path d="M3.5 8Q5 5 12 5t8.5 3q1.4 5.8-1.5 9c-2.6 2-4.3-.9-6-2.2a1.7 1.7 0 0 0-2 0c-1.7 1.3-3.4 4.2-6 2.2Q2.1 13.8 3.5 8ZM1 9v4m22-4v4M7 10l2-1"/></symbol>
+ <symbol id="ic-yes" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+ <symbol id="ic-blank" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.8"/></symbol>
+ <symbol id="ic-observe" viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="ic-flag" viewBox="0 0 24 24"><path d="M5 21V4q4-2 7 0t7 0v9q-4 2-7 0t-7 0"/></symbol>
+ <symbol id="ic-turn" viewBox="0 0 24 24"><path d="M4 5h8a7 7 0 0 1 0 14H7m4-4-4 4 4 4"/></symbol>
+ <symbol id="ic-filter" viewBox="0 0 24 24"><path d="M3 6h18M6 12h12m-8 6h4"/></symbol>
+ <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M19 10q0 4-7 11-7-7-7-11a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+ <symbol id="ic-pen" viewBox="0 0 24 24"><path d="M4 15 16 3l5 5L9 20l-6 1 1-6Zm9-9 5 5"/></symbol>
+ <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+ <symbol id="ic-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+</svg>
+<noscript>本页需要 JavaScript 来查看离线照片与保存个人记录。</noscript>
+<div class="mast">
+ <header>
+  <div class="brand">
+   <svg width="37" height="30" viewBox="0 0 40 31" fill="none" aria-hidden="true"><path d="M1 28 17 3l7 11 4-6 11 20H26L16.9 13 8 28Z" fill="#f6fcff"/><path d="m14 28 4.7-7.8 4.8 7.8Z" fill="#8af1ef"/></svg>
+   <span>ARC <b>LAB</b></span><h1>逐弯观察台</h1>
+  </div>
+  <nav id="routes" aria-label="切换雪道"></nav>
+  <div class="tools">
+   <button id="backup" aria-label="个人记录与备份" title="导入或导出个人记录"><svg><use href="#ic-backup"/></svg><span>记录</span></button>
+   <button id="help" aria-label="使用说明和来源" title="使用说明和来源"><svg><use href="#ic-help"/></svg></button>
+   <a id="home" href="./开始体验.html" aria-label="回到开始体验" title="回到开始体验"><svg><use href="#ic-home"/></svg></a>
+  </div>
+ </header>
+</div>
+<div id="warning" role="alert" hidden></div>
+<main>
+ <section class="overview" aria-label="选择弯次">
+  <div class="run">
+    <strong id="routeTitle"></strong>
+    <span id="routeStats"></span>
+  </div>
+  <div class="chain">
+   <button class="back" data-turnstep="-1" title="上一弯" aria-label="上一弯"><svg><use href="#ic-left"/></svg></button>
+   <div id="ribbon"><div id="turns"></div></div>
+   <button class="next" data-turnstep="1" title="下一弯" aria-label="下一弯"><svg><use href="#ic-right"/></svg></button>
+  </div>
+  <div class="filter">
+   <label class="pick"><svg><use href="#ic-filter"/></svg><select id="scope" aria-label="按观察状态筛选"></select><svg><use href="#ic-down"/></svg></label>
+  </div>
+ </section>
+ <section class="workspace" aria-label="姿态图和观察记录">
+  <div class="screen">
+   <div class="stage">
+     <div id="photos" class="photos"></div>
+     <div id="stamp" class="stamp"></div>
+     <button id="openLarge" title="放大观察" aria-label="放大观察"><svg><use href="#ic-full"/></svg></button>
+     <div class="source">©swisstopo　© OpenStreetMap contributors</div>
+   </div>
+   <div class="console">
+     <div class="cameras" id="views" role="group" aria-label="同步机位"></div>
+     <div class="transport">
+       <button data-step="-1" title="上一刻（方向左键）" aria-label="上一刻"><svg><use href="#ic-left"/></svg><span>上一刻</span></button>
+       <button data-step="1" title="下一刻（方向右键）" aria-label="下一刻"><span>下一刻</span><svg><use href="#ic-right"/></svg></button>
+     </div>
+   </div>
+   <div id="phases" aria-label="本弯关键时刻" role="group"></div>
+  </div>
+  <aside class="desk" aria-label="当前时刻">
+   <div class="stageInfo" aria-live="polite" aria-atomic="true">
+    <div class="stageTop">
+      <span id="direction"></span>
+      <span id="part"></span>
+    </div>
+    <h2 id="poseTitle"></h2>
+    <p id="cue"></p>
+   </div>
+   <div class="studyLinks">
+    <a id="flow" target="_blank" rel="noopener noreferrer"><svg><use href="#ic-cube"/></svg><span>同刻看 3D</span></a>
+    <a id="free" target="_blank" rel="noopener noreferrer"><svg><use href="#ic-ride"/></svg><span>从这里接管</span></a>
+   </div>
+   <section class="entry" aria-labelledby="entryTitle">
+    <div class="entryLabel"><h3 id="entryTitle">我的观察</h3><button id="jump">下一处未看<svg><use href="#ic-next"/></svg></button></div>
+    <div id="states" role="group" aria-label="标记当前时刻"></div>
+    <div class="paper">
+     <label for="note"><svg><use href="#ic-pen"/></svg>本刻备注</label>
+     <textarea id="note" spellcheck="false" maxlength="1200" placeholder="写下你看到的细节，方便下次对照。"></textarea>
+     <div class="saveLine"><span id="saved" role="status"></span><span id="chars">0 / 1200</span></div>
+    </div>
+   </section>
+   <button id="ledger" aria-label="全册进度与备份">
+    <span>全册已看过 <strong id="count"></strong></span><span class="progress"><b id="bar"></b></span><svg><use href="#ic-right"/></svg>
+   </button>
+  </aside>
+ </section>
+ <footer><span>三维教学示意。左右以滑手为准，个人记录仅供复习。</span><button id="credits">操作说明与素材来源</button></footer>
+</main>
+<div id="toast" role="status" hidden></div>
+<dialog id="enlarge" aria-label="放大观察" class="viewer">
+ <div class="lightTop">
+  <strong id="lightTitle"></strong>
+  <div class="zoom">
+   <button id="minus" aria-label="缩小"><svg><use href="#ic-minus"/></svg></button>
+   <button id="resetScale" aria-label="还原比例"></button>
+   <button id="plus" aria-label="放大"><svg><use href="#ic-plus"/></svg></button>
+   <button data-close aria-label="关闭大图"><svg><use href="#ic-close"/></svg></button>
+  </div>
+ </div>
+ <div class="lightArea" id="lightArea"><div id="bigPhotos" class="photos"></div></div>
+ <div class="lightBottom">
+   <button data-step="-1" aria-label="大图上一刻"><svg><use href="#ic-left"/></svg></button>
+   <div id="bigViews" class="cameras" role="group" aria-label="大图机位"></div>
+   <button data-step="1" aria-label="大图下一刻"><svg><use href="#ic-right"/></svg></button>
+ </div>
+</dialog>
+<dialog id="archive" class="pop" aria-labelledby="archiveTitle">
+ <div class="popTitle"><h2 id="archiveTitle">个人记录</h2><button data-close aria-label="关闭记录"><svg><use href="#ic-close"/></svg></button></div>
+ <p id="storage"></p>
+ <div id="breakdown"></div>
+ <div class="backupButtons">
+   <button id="export"><svg><use href="#ic-export"/></svg>导出 JSON</button>
+   <button id="import"><svg><use href="#ic-import"/></svg>导入 JSON</button>
+   <input type="file" id="upload" accept=".json,application/json" hidden>
+ </div>
+ <button id="undo" hidden>撤销刚才的导入</button>
+ <div id="notice" role="alert" hidden></div>
+ <div id="merge" hidden>
+   <p id="mergeInfo"></p>
+   <label id="replace"><input id="allow" type="checkbox"><span></span></label>
+   <div class="backupButtons"><button id="cancelImport">取消</button><button id="commit">确认合并</button></div>
+ </div>
+ <p class="small">只备份当前版本的观察状态、时刻编号与备注，不含图片或个人滑行数据。合并将保留备份中没有的本机条目。</p>
+</dialog>
+<dialog id="guide" class="pop" aria-labelledby="guideTitle">
+ <div class="popTitle"><h2 id="guideTitle">怎样逐弯观察</h2><button data-close aria-label="关闭说明"><svg><use href="#ic-close"/></svg></button></div>
+ <p>先选雪道，点曲线上的弯次，再点图下的时刻。曲线仅表示转弯顺序。四个机位来自同一个模拟时刻，选「同屏」可以直接比较。点照片放大后可拖动或双指缩放。</p>
+ <p>时间从本段起点算起，米数表示沿雪道的相对位置。「同刻看 3D」会打开三维示范，同屏时从正面进入。「从这里接管」让你从这一刻切到第一人称自己滑。</p>
+ <p>只有手动标为「已看过」的时刻才计入全册进度。个人标记不代表专业审核或技术认证。关节、接触与重心位置均为教学示意，不能推断实际受力。</p>
+ <div class="keys">
+   <p><kbd>←</kbd> <kbd>→</kbd> 上一刻或下一刻</p>
+   <p><kbd>Shift</kbd> 加方向键切换弯次</p>
+   <p><kbd>1</kbd> 至 <kbd>4</kbd> 切换机位，<kbd>5</kbd> 同屏</p>
+   <p><kbd>F</kbd> 放大观察，<kbd>Esc</kbd> 返回</p>
+ </div>
+ <details><summary>素材来源与归属</summary><div id="sources"></div></details>
+</dialog>
+<script type="application/json" id="index-data">{"items":[{"id":"36-01-01","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":1,"part":1,"direction":"左弯","label":"起点","time":0,"station":0,"length":224,"weather":"gold","layer":"joints","cue":"先确认滑手的左右方向。比较雪镜和跟拍画面里两块板的位置。","index":0},{"id":"36-01-02","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":1,"part":2,"direction":"左弯","label":"入弯","time":0.2,"station":1.714517,"length":224,"weather":"gold","layer":"balance","cue":"从身后看髋部相对两靴向左侧移动的过程。切到正面时注意左右对应滑手本人。","index":1},{"id":"36-01-03","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":1,"part":3,"direction":"左弯","label":"立刃峰值","time":0.466667,"station":4.059582,"length":224,"weather":"gold","layer":"joints","cue":"本弯模拟立刃幅度最大。对照右侧外腿和左侧内腿的屈伸，再看上身朝向。","index":2},{"id":"36-01-04","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":1,"part":4,"direction":"左弯","label":"出弯","time":0.791667,"station":6.858714,"length":224,"weather":"gold","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":3},{"id":"36-02-01","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":2,"part":1,"direction":"右弯","label":"换刃","time":0.941832,"station":8.12184,"length":224,"weather":"gold","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":4},{"id":"36-02-02","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":2,"part":2,"direction":"右弯","label":"右杖触雪","time":0.991667,"station":8.542121,"length":224,"weather":"gold","layer":"contact","cue":"右侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":5},{"id":"36-02-03","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":2,"part":3,"direction":"右弯","label":"入弯","time":1.133333,"station":9.748319,"length":224,"weather":"gold","layer":"balance","cue":"从身后看髋部相对两靴向右侧移动的过程。切到正面时注意左右对应滑手本人。","index":6},{"id":"36-02-04","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":2,"part":4,"direction":"右弯","label":"立刃峰值","time":1.733333,"station":15.233491,"length":224,"weather":"gold","layer":"joints","cue":"本弯模拟立刃幅度最大。对照左侧外腿和右侧内腿的屈伸，再看上身朝向。","index":7},{"id":"36-02-05","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":2,"part":5,"direction":"右弯","label":"出弯","time":2.316667,"station":20.70653,"length":224,"weather":"gold","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":8},{"id":"36-03-01","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":3,"part":1,"direction":"左弯","label":"换刃","time":2.617359,"station":23.468734,"length":224,"weather":"gold","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":9},{"id":"36-03-02","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":3,"part":2,"direction":"左弯","label":"左杖触雪","time":2.633333,"station":23.617211,"length":224,"weather":"gold","layer":"contact","cue":"左侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":10},{"id":"36-03-03","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":3,"part":3,"direction":"左弯","label":"入弯","time":2.916667,"station":26.31455,"length":224,"weather":"gold","layer":"balance","cue":"从身后看髋部相对两靴向左侧移动的过程。切到正面时注意左右对应滑手本人。","index":11},{"id":"36-03-04","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":3,"part":4,"direction":"左弯","label":"立刃峰值","time":3.566667,"station":33.146406,"length":224,"weather":"gold","layer":"joints","cue":"本弯模拟立刃幅度最大。对照右侧外腿和左侧内腿的屈伸，再看上身朝向。","index":12},{"id":"36-03-05","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":3,"part":5,"direction":"左弯","label":"出弯","time":4.483333,"station":43.107061,"length":224,"weather":"gold","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":13},{"id":"36-04-01","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":4,"part":1,"direction":"右弯","label":"换刃","time":4.968871,"station":48.339449,"length":224,"weather":"gold","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":14},{"id":"36-04-02","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":4,"part":2,"direction":"右弯","label":"右杖触雪","time":4.991667,"station":48.590211,"length":224,"weather":"gold","layer":"contact","cue":"右侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":15},{"id":"36-04-03","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":4,"part":3,"direction":"右弯","label":"入弯","time":5.333333,"station":52.429799,"length":224,"weather":"gold","layer":"balance","cue":"从身后看髋部相对两靴向右侧移动的过程。切到正面时注意左右对应滑手本人。","index":16},{"id":"36-04-04","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":4,"part":4,"direction":"右弯","label":"立刃峰值","time":6,"station":60.334085,"length":224,"weather":"gold","layer":"joints","cue":"本弯模拟立刃幅度最大。对照左侧外腿和右侧内腿的屈伸，再看上身朝向。","index":17},{"id":"36-04-05","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":4,"part":5,"direction":"右弯","label":"出弯","time":6.725,"station":68.550368,"length":224,"weather":"gold","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":18},{"id":"36-05-01","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":5,"part":1,"direction":"左弯","label":"换刃","time":7.076246,"station":72.211759,"length":224,"weather":"gold","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":19},{"id":"36-05-02","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":5,"part":2,"direction":"左弯","label":"左杖触雪","time":7.1,"station":72.456725,"length":224,"weather":"gold","layer":"contact","cue":"左侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":20},{"id":"36-05-03","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":5,"part":3,"direction":"左弯","label":"入弯","time":7.433333,"station":75.91319,"length":224,"weather":"gold","layer":"balance","cue":"从身后看髋部相对两靴向左侧移动的过程。切到正面时注意左右对应滑手本人。","index":21},{"id":"36-05-04","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":5,"part":4,"direction":"左弯","label":"立刃峰值","time":8.083333,"station":82.977666,"length":224,"weather":"gold","layer":"joints","cue":"本弯模拟立刃幅度最大。对照右侧外腿和左侧内腿的屈伸，再看上身朝向。","index":22},{"id":"36-05-05","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":5,"part":5,"direction":"左弯","label":"出弯","time":8.816667,"station":90.598991,"length":224,"weather":"gold","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":23},{"id":"36-06-01","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":6,"part":1,"direction":"右弯","label":"换刃","time":9.247952,"station":94.547206,"length":224,"weather":"gold","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":24},{"id":"36-06-02","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":6,"part":2,"direction":"右弯","label":"右杖触雪","time":9.258333,"station":94.638819,"length":224,"weather":"gold","layer":"contact","cue":"右侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":25},{"id":"36-06-03","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":6,"part":3,"direction":"右弯","label":"入弯","time":9.683333,"station":98.297037,"length":224,"weather":"gold","layer":"balance","cue":"从身后看髋部相对两靴向右侧移动的过程。切到正面时注意左右对应滑手本人。","index":26},{"id":"36-06-04","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":6,"part":4,"direction":"右弯","label":"立刃峰值","time":10.675,"station":106.327984,"length":224,"weather":"gold","layer":"joints","cue":"本弯模拟立刃幅度最大。对照左侧外腿和右侧内腿的屈伸，再看上身朝向。","index":27},{"id":"36-06-05","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":6,"part":5,"direction":"右弯","label":"出弯","time":11.8,"station":114.576524,"length":224,"weather":"gold","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":28},{"id":"36-07-01","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":7,"part":1,"direction":"左弯","label":"换刃","time":12.336157,"station":118.365678,"length":224,"weather":"gold","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":29},{"id":"36-07-02","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":7,"part":2,"direction":"左弯","label":"左杖触雪","time":12.35,"station":118.464523,"length":224,"weather":"gold","layer":"contact","cue":"左侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":30},{"id":"36-07-03","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":7,"part":3,"direction":"左弯","label":"入弯","time":12.866667,"station":122.246246,"length":224,"weather":"gold","layer":"balance","cue":"从身后看髋部相对两靴向左侧移动的过程。切到正面时注意左右对应滑手本人。","index":31},{"id":"36-07-04","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":7,"part":4,"direction":"左弯","label":"立刃峰值","time":13.716667,"station":129.037072,"length":224,"weather":"gold","layer":"joints","cue":"本弯模拟立刃幅度最大。对照右侧外腿和左侧内腿的屈伸，再看上身朝向。","index":32},{"id":"36-07-05","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":7,"part":5,"direction":"左弯","label":"出弯","time":14.558333,"station":135.529495,"length":224,"weather":"gold","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":33},{"id":"36-08-01","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":8,"part":1,"direction":"右弯","label":"换刃","time":14.977543,"station":138.430009,"length":224,"weather":"gold","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":34},{"id":"36-08-02","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":8,"part":2,"direction":"右弯","label":"右杖触雪","time":15,"station":138.582967,"length":224,"weather":"gold","layer":"contact","cue":"右侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":35},{"id":"36-08-03","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":8,"part":3,"direction":"右弯","label":"入弯","time":15.408333,"station":141.38119,"length":224,"weather":"gold","layer":"balance","cue":"从身后看髋部相对两靴向右侧移动的过程。切到正面时注意左右对应滑手本人。","index":36},{"id":"36-08-04","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":8,"part":4,"direction":"右弯","label":"立刃峰值","time":16.233333,"station":147.510348,"length":224,"weather":"gold","layer":"joints","cue":"本弯模拟立刃幅度最大。对照左侧外腿和右侧内腿的屈伸，再看上身朝向。","index":37},{"id":"36-08-05","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":8,"part":5,"direction":"右弯","label":"出弯","time":17.116667,"station":154.557273,"length":224,"weather":"gold","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":38},{"id":"36-09-01","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":9,"part":1,"direction":"左弯","label":"换刃","time":17.579454,"station":158.384683,"length":224,"weather":"gold","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":39},{"id":"36-09-02","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":9,"part":2,"direction":"左弯","label":"左杖触雪","time":17.591667,"station":158.489061,"length":224,"weather":"gold","layer":"contact","cue":"左侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":40},{"id":"36-09-03","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":9,"part":3,"direction":"左弯","label":"入弯","time":17.925,"station":161.43488,"length":224,"weather":"gold","layer":"balance","cue":"从身后看髋部相对两靴向左侧移动的过程。切到正面时注意左右对应滑手本人。","index":41},{"id":"36-09-04","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":9,"part":4,"direction":"左弯","label":"立刃峰值","time":18.6,"station":168.08458,"length":224,"weather":"gold","layer":"joints","cue":"本弯模拟立刃幅度最大。对照右侧外腿和左侧内腿的屈伸，再看上身朝向。","index":42},{"id":"36-09-05","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":9,"part":5,"direction":"左弯","label":"出弯","time":19.425,"station":176.664826,"length":224,"weather":"gold","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":43},{"id":"36-10-01","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":10,"part":1,"direction":"右弯","label":"换刃","time":19.918541,"station":181.575264,"length":224,"weather":"gold","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":44},{"id":"36-10-02","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":10,"part":2,"direction":"右弯","label":"右杖触雪","time":19.925,"station":181.638899,"length":224,"weather":"gold","layer":"contact","cue":"右侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":45},{"id":"36-10-03","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":10,"part":3,"direction":"右弯","label":"入弯","time":20.425,"station":186.588194,"length":224,"weather":"gold","layer":"balance","cue":"从身后看髋部相对两靴向右侧移动的过程。切到正面时注意左右对应滑手本人。","index":46},{"id":"36-10-04","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":10,"part":4,"direction":"右弯","label":"立刃峰值","time":21.316667,"station":195.815302,"length":224,"weather":"gold","layer":"joints","cue":"本弯模拟立刃幅度最大。对照左侧外腿和右侧内腿的屈伸，再看上身朝向。","index":47},{"id":"36-10-05","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":10,"part":5,"direction":"右弯","label":"出弯","time":22.191667,"station":204.785761,"length":224,"weather":"gold","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":48},{"id":"36-11-01","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":11,"part":1,"direction":"左弯","label":"换刃","time":22.535601,"station":208.25336,"length":224,"weather":"gold","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":49},{"id":"36-11-02","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":11,"part":2,"direction":"左弯","label":"左杖触雪","time":22.566667,"station":208.572463,"length":224,"weather":"gold","layer":"contact","cue":"左侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":50},{"id":"36-11-03","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":11,"part":3,"direction":"左弯","label":"入弯","time":22.85,"station":211.561672,"length":224,"weather":"gold","layer":"balance","cue":"从身后看髋部相对两靴向左侧移动的过程。切到正面时注意左右对应滑手本人。","index":51},{"id":"36-11-04","route":"36","name":"Gornergrat","cn":"马特洪峰下","turn":11,"part":4,"direction":"左弯","label":"立刃峰值","time":23.408333,"station":217.936134,"length":224,"weather":"gold","layer":"joints","cue":"本弯模拟立刃幅度最大。对照右侧外腿和左侧内腿的屈伸，再看上身朝向。","index":52},{"id":"37-01-01","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":1,"part":1,"direction":"左弯","label":"起点","time":0,"station":0,"length":220,"weather":"snow","layer":"joints","cue":"先确认滑手的左右方向。比较雪镜和跟拍画面里两块板的位置。","index":53},{"id":"37-01-02","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":1,"part":2,"direction":"左弯","label":"入弯","time":0.2,"station":1.712684,"length":220,"weather":"snow","layer":"balance","cue":"从身后看髋部相对两靴向左侧移动的过程。切到正面时注意左右对应滑手本人。","index":54},{"id":"37-01-03","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":1,"part":3,"direction":"左弯","label":"立刃峰值","time":0.466667,"station":4.064769,"length":220,"weather":"snow","layer":"joints","cue":"本弯模拟立刃幅度最大。对照右侧外腿和左侧内腿的屈伸，再看上身朝向。","index":55},{"id":"37-01-04","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":1,"part":4,"direction":"左弯","label":"出弯","time":0.808333,"station":7.026875,"length":220,"weather":"snow","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":56},{"id":"37-02-01","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":2,"part":1,"direction":"右弯","label":"换刃","time":0.971236,"station":8.406957,"length":220,"weather":"snow","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":57},{"id":"37-02-02","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":2,"part":2,"direction":"右弯","label":"右杖触雪","time":1.016667,"station":8.792306,"length":220,"weather":"snow","layer":"contact","cue":"右侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":58},{"id":"37-02-03","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":2,"part":3,"direction":"右弯","label":"入弯","time":1.175,"station":10.145526,"length":220,"weather":"snow","layer":"balance","cue":"从身后看髋部相对两靴向右侧移动的过程。切到正面时注意左右对应滑手本人。","index":59},{"id":"37-02-04","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":2,"part":4,"direction":"右弯","label":"立刃峰值","time":1.716667,"station":15.012131,"length":220,"weather":"snow","layer":"joints","cue":"本弯模拟立刃幅度最大。对照左侧外腿和右侧内腿的屈伸，再看上身朝向。","index":60},{"id":"37-02-05","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":2,"part":5,"direction":"右弯","label":"出弯","time":2.433333,"station":21.392534,"length":220,"weather":"snow","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":61},{"id":"37-03-01","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":3,"part":1,"direction":"左弯","label":"换刃","time":2.8924,"station":25.148562,"length":220,"weather":"snow","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":62},{"id":"37-03-02","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":3,"part":2,"direction":"左弯","label":"左杖触雪","time":2.9,"station":25.20974,"length":220,"weather":"snow","layer":"contact","cue":"左侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":63},{"id":"37-03-03","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":3,"part":3,"direction":"左弯","label":"入弯","time":3.291667,"station":28.36786,"length":220,"weather":"snow","layer":"balance","cue":"从身后看髋部相对两靴向左侧移动的过程。切到正面时注意左右对应滑手本人。","index":64},{"id":"37-03-04","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":3,"part":4,"direction":"左弯","label":"立刃峰值","time":4.208333,"station":36.168455,"length":220,"weather":"snow","layer":"joints","cue":"本弯模拟立刃幅度最大。对照右侧外腿和左侧内腿的屈伸，再看上身朝向。","index":65},{"id":"37-03-05","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":3,"part":5,"direction":"左弯","label":"出弯","time":5.258333,"station":45.476979,"length":220,"weather":"snow","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":66},{"id":"37-04-01","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":4,"part":1,"direction":"右弯","label":"换刃","time":5.819241,"station":50.342584,"length":220,"weather":"snow","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":67},{"id":"37-04-02","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":4,"part":2,"direction":"右弯","label":"右杖触雪","time":5.825,"station":50.392748,"length":220,"weather":"snow","layer":"contact","cue":"右侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":68},{"id":"37-04-03","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":4,"part":3,"direction":"右弯","label":"入弯","time":6.341667,"station":54.987821,"length":220,"weather":"snow","layer":"balance","cue":"从身后看髋部相对两靴向右侧移动的过程。切到正面时注意左右对应滑手本人。","index":69},{"id":"37-04-04","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":4,"part":4,"direction":"右弯","label":"立刃峰值","time":7.166667,"station":63.028599,"length":220,"weather":"snow","layer":"joints","cue":"本弯模拟立刃幅度最大。对照左侧外腿和右侧内腿的屈伸，再看上身朝向。","index":70},{"id":"37-04-05","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":4,"part":5,"direction":"右弯","label":"出弯","time":7.941667,"station":70.754533,"length":220,"weather":"snow","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":71},{"id":"37-05-01","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":5,"part":1,"direction":"左弯","label":"换刃","time":8.321904,"station":74.351413,"length":220,"weather":"snow","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":72},{"id":"37-05-02","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":5,"part":2,"direction":"左弯","label":"左杖触雪","time":8.341667,"station":74.538065,"length":220,"weather":"snow","layer":"contact","cue":"左侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":73},{"id":"37-05-03","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":5,"part":3,"direction":"左弯","label":"入弯","time":8.7,"station":77.973097,"length":220,"weather":"snow","layer":"balance","cue":"从身后看髋部相对两靴向左侧移动的过程。切到正面时注意左右对应滑手本人。","index":74},{"id":"37-05-04","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":5,"part":4,"direction":"左弯","label":"立刃峰值","time":9.408333,"station":85.361567,"length":220,"weather":"snow","layer":"joints","cue":"本弯模拟立刃幅度最大。对照右侧外腿和左侧内腿的屈伸，再看上身朝向。","index":75},{"id":"37-05-05","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":5,"part":5,"direction":"左弯","label":"出弯","time":10.15,"station":93.270491,"length":220,"weather":"snow","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":76},{"id":"37-06-01","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":6,"part":1,"direction":"右弯","label":"换刃","time":10.547197,"station":97.294764,"length":220,"weather":"snow","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":77},{"id":"37-06-02","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":6,"part":2,"direction":"右弯","label":"右杖触雪","time":10.558333,"station":97.407568,"length":220,"weather":"snow","layer":"contact","cue":"右侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":78},{"id":"37-06-03","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":6,"part":3,"direction":"右弯","label":"入弯","time":10.933333,"station":101.270247,"length":220,"weather":"snow","layer":"balance","cue":"从身后看髋部相对两靴向右侧移动的过程。切到正面时注意左右对应滑手本人。","index":79},{"id":"37-06-04","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":6,"part":4,"direction":"右弯","label":"立刃峰值","time":11.633333,"station":109.070252,"length":220,"weather":"snow","layer":"joints","cue":"本弯模拟立刃幅度最大。对照左侧外腿和右侧内腿的屈伸，再看上身朝向。","index":80},{"id":"37-06-05","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":6,"part":5,"direction":"右弯","label":"出弯","time":12.333333,"station":116.911536,"length":220,"weather":"snow","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":81},{"id":"37-07-01","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":7,"part":1,"direction":"左弯","label":"换刃","time":12.64526,"station":120.280721,"length":220,"weather":"snow","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":82},{"id":"37-07-02","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":7,"part":2,"direction":"左弯","label":"左杖触雪","time":12.675,"station":120.605436,"length":220,"weather":"snow","layer":"contact","cue":"左侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":83},{"id":"37-07-03","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":7,"part":3,"direction":"左弯","label":"入弯","time":12.941667,"station":123.599069,"length":220,"weather":"snow","layer":"balance","cue":"从身后看髋部相对两靴向左侧移动的过程。切到正面时注意左右对应滑手本人。","index":84},{"id":"37-07-04","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":7,"part":4,"direction":"左弯","label":"立刃峰值","time":13.408333,"station":129.442161,"length":220,"weather":"snow","layer":"joints","cue":"本弯模拟立刃幅度最大。对照右侧外腿和左侧内腿的屈伸，再看上身朝向。","index":85},{"id":"37-07-05","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":7,"part":5,"direction":"左弯","label":"出弯","time":13.875,"station":135.424672,"length":220,"weather":"snow","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":86},{"id":"37-08-01","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":8,"part":1,"direction":"右弯","label":"换刃","time":14.124246,"station":138.296468,"length":220,"weather":"snow","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":87},{"id":"37-08-02","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":8,"part":2,"direction":"右弯","label":"右杖触雪","time":14.15,"station":138.584175,"length":220,"weather":"snow","layer":"contact","cue":"右侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":88},{"id":"37-08-03","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":8,"part":3,"direction":"右弯","label":"入弯","time":14.408333,"station":141.435028,"length":220,"weather":"snow","layer":"balance","cue":"从身后看髋部相对两靴向右侧移动的过程。切到正面时注意左右对应滑手本人。","index":89},{"id":"37-08-04","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":8,"part":4,"direction":"右弯","label":"立刃峰值","time":14.983333,"station":148.06112,"length":220,"weather":"snow","layer":"joints","cue":"本弯模拟立刃幅度最大。对照左侧外腿和右侧内腿的屈伸，再看上身朝向。","index":90},{"id":"37-08-05","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":8,"part":5,"direction":"右弯","label":"出弯","time":15.633333,"station":155.747734,"length":220,"weather":"snow","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":91},{"id":"37-09-01","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":9,"part":1,"direction":"左弯","label":"换刃","time":15.981385,"station":159.70854,"length":220,"weather":"snow","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":92},{"id":"37-09-02","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":9,"part":2,"direction":"左弯","label":"左杖触雪","time":16,"station":159.920959,"length":220,"weather":"snow","layer":"contact","cue":"左侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":93},{"id":"37-09-03","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":9,"part":3,"direction":"左弯","label":"入弯","time":16.291667,"station":163.291806,"length":220,"weather":"snow","layer":"balance","cue":"从身后看髋部相对两靴向左侧移动的过程。切到正面时注意左右对应滑手本人。","index":94},{"id":"37-09-04","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":9,"part":4,"direction":"左弯","label":"立刃峰值","time":16.966667,"station":171.596895,"length":220,"weather":"snow","layer":"joints","cue":"本弯模拟立刃幅度最大。对照右侧外腿和左侧内腿的屈伸，再看上身朝向。","index":95},{"id":"37-09-05","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":9,"part":5,"direction":"左弯","label":"出弯","time":17.741667,"station":181.060729,"length":220,"weather":"snow","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":96},{"id":"37-10-01","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":10,"part":1,"direction":"右弯","label":"换刃","time":18.133231,"station":185.469513,"length":220,"weather":"snow","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":97},{"id":"37-10-02","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":10,"part":2,"direction":"右弯","label":"右杖触雪","time":18.15,"station":185.655474,"length":220,"weather":"snow","layer":"contact","cue":"右侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":98},{"id":"37-10-03","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":10,"part":3,"direction":"右弯","label":"入弯","time":18.525,"station":189.822975,"length":220,"weather":"snow","layer":"balance","cue":"从身后看髋部相对两靴向右侧移动的过程。切到正面时注意左右对应滑手本人。","index":99},{"id":"37-10-04","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":10,"part":4,"direction":"右弯","label":"立刃峰值","time":19.191667,"station":197.590162,"length":220,"weather":"snow","layer":"joints","cue":"本弯模拟立刃幅度最大。对照左侧外腿和右侧内腿的屈伸，再看上身朝向。","index":100},{"id":"37-10-05","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":10,"part":5,"direction":"右弯","label":"出弯","time":19.866667,"station":205.417831,"length":220,"weather":"snow","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":101},{"id":"37-11-01","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":11,"part":1,"direction":"左弯","label":"换刃","time":20.204456,"station":209.101685,"length":220,"weather":"snow","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":102},{"id":"37-11-02","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":11,"part":2,"direction":"左弯","label":"左杖触雪","time":20.225,"station":209.324502,"length":220,"weather":"snow","layer":"contact","cue":"左侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":103},{"id":"37-11-03","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":11,"part":3,"direction":"左弯","label":"入弯","time":20.55,"station":212.896391,"length":220,"weather":"snow","layer":"balance","cue":"从身后看髋部相对两靴向左侧移动的过程。切到正面时注意左右对应滑手本人。","index":104},{"id":"37-11-04","route":"37","name":"Riffelhorn","cn":"利菲尔角","turn":11,"part":4,"direction":"左弯","label":"立刃峰值","time":21.141667,"station":219.983972,"length":220,"weather":"snow","layer":"joints","cue":"本弯模拟立刃幅度最大。对照右侧外腿和左侧内腿的屈伸，再看上身朝向。","index":105},{"id":"45-01-01","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":1,"part":1,"direction":"左弯","label":"起点","time":0,"station":0,"length":180,"weather":"clear","layer":"joints","cue":"先确认滑手的左右方向。比较雪镜和跟拍画面里两块板的位置。","index":106},{"id":"45-01-02","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":1,"part":2,"direction":"左弯","label":"入弯","time":0.2,"station":1.71211,"length":180,"weather":"clear","layer":"balance","cue":"从身后看髋部相对两靴向左侧移动的过程。切到正面时注意左右对应滑手本人。","index":107},{"id":"45-01-03","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":1,"part":3,"direction":"左弯","label":"立刃峰值","time":0.475,"station":4.144013,"length":180,"weather":"clear","layer":"joints","cue":"本弯模拟立刃幅度最大。对照右侧外腿和左侧内腿的屈伸，再看上身朝向。","index":108},{"id":"45-01-04","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":1,"part":4,"direction":"左弯","label":"出弯","time":0.825,"station":7.235663,"length":180,"weather":"clear","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":109},{"id":"45-02-01","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":2,"part":1,"direction":"右弯","label":"换刃","time":1.012198,"station":8.872376,"length":180,"weather":"clear","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":110},{"id":"45-02-02","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":2,"part":2,"direction":"右弯","label":"右杖触雪","time":1.05,"station":9.204245,"length":180,"weather":"clear","layer":"contact","cue":"右侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":111},{"id":"45-02-03","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":2,"part":3,"direction":"右弯","label":"入弯","time":1.233333,"station":10.830312,"length":180,"weather":"clear","layer":"balance","cue":"从身后看髋部相对两靴向右侧移动的过程。切到正面时注意左右对应滑手本人。","index":112},{"id":"45-02-04","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":2,"part":4,"direction":"右弯","label":"立刃峰值","time":1.816667,"station":16.337425,"length":180,"weather":"clear","layer":"joints","cue":"本弯模拟立刃幅度最大。对照左侧外腿和右侧内腿的屈伸，再看上身朝向。","index":113},{"id":"45-02-05","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":2,"part":5,"direction":"右弯","label":"出弯","time":2.441667,"station":22.693709,"length":180,"weather":"clear","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":114},{"id":"45-03-01","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":3,"part":1,"direction":"左弯","label":"换刃","time":2.728882,"station":25.662737,"length":180,"weather":"clear","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":115},{"id":"45-03-02","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":3,"part":2,"direction":"左弯","label":"左杖触雪","time":2.75,"station":25.882298,"length":180,"weather":"clear","layer":"contact","cue":"左侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":116},{"id":"45-03-03","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":3,"part":3,"direction":"左弯","label":"入弯","time":3.075,"station":29.288092,"length":180,"weather":"clear","layer":"balance","cue":"从身后看髋部相对两靴向左侧移动的过程。切到正面时注意左右对应滑手本人。","index":117},{"id":"45-03-04","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":3,"part":4,"direction":"左弯","label":"立刃峰值","time":3.866667,"station":38.276667,"length":180,"weather":"clear","layer":"joints","cue":"本弯模拟立刃幅度最大。对照右侧外腿和左侧内腿的屈伸，再看上身朝向。","index":118},{"id":"45-03-05","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":3,"part":5,"direction":"左弯","label":"出弯","time":4.475,"station":45.362991,"length":180,"weather":"clear","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":119},{"id":"45-04-01","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":4,"part":1,"direction":"右弯","label":"换刃","time":4.69667,"station":47.842883,"length":180,"weather":"clear","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":120},{"id":"45-04-02","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":4,"part":2,"direction":"右弯","label":"入弯","time":4.916667,"station":50.371709,"length":180,"weather":"clear","layer":"balance","cue":"从身后看髋部相对两靴向右侧移动的过程。切到正面时注意左右对应滑手本人。","index":121},{"id":"45-04-03","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":4,"part":3,"direction":"右弯","label":"立刃峰值","time":5.625,"station":59.444968,"length":180,"weather":"clear","layer":"joints","cue":"本弯模拟立刃幅度最大。对照左侧外腿和右侧内腿的屈伸，再看上身朝向。","index":122},{"id":"45-04-04","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":4,"part":4,"direction":"右弯","label":"出弯","time":5.975,"station":63.629813,"length":180,"weather":"clear","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":123},{"id":"45-04-05","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":4,"part":5,"direction":"右弯","label":"左杖触雪","time":6.15,"station":65.556236,"length":180,"weather":"clear","layer":"contact","cue":"左侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":124},{"id":"45-05-01","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":5,"part":1,"direction":"左弯","label":"换刃","time":6.158132,"station":65.645196,"length":180,"weather":"clear","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":125},{"id":"45-05-02","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":5,"part":2,"direction":"左弯","label":"入弯","time":6.358333,"station":67.857498,"length":180,"weather":"clear","layer":"balance","cue":"从身后看髋部相对两靴向左侧移动的过程。切到正面时注意左右对应滑手本人。","index":126},{"id":"45-05-03","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":5,"part":3,"direction":"左弯","label":"立刃峰值","time":7.108333,"station":77.352053,"length":180,"weather":"clear","layer":"joints","cue":"本弯模拟立刃幅度最大。对照右侧外腿和左侧内腿的屈伸，再看上身朝向。","index":127},{"id":"45-05-04","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":5,"part":4,"direction":"左弯","label":"出弯","time":7.483333,"station":82.065655,"length":180,"weather":"clear","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":128},{"id":"45-05-05","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":5,"part":5,"direction":"左弯","label":"右杖触雪","time":7.658333,"station":84.078777,"length":180,"weather":"clear","layer":"contact","cue":"右侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":129},{"id":"45-06-01","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":6,"part":1,"direction":"右弯","label":"换刃","time":7.661193,"station":84.11137,"length":180,"weather":"clear","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":130},{"id":"45-06-02","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":6,"part":2,"direction":"右弯","label":"右杖触雪","time":7.666667,"station":84.173762,"length":180,"weather":"clear","layer":"contact","cue":"右侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":131},{"id":"45-06-03","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":6,"part":3,"direction":"右弯","label":"入弯","time":7.858333,"station":86.371192,"length":180,"weather":"clear","layer":"balance","cue":"从身后看髋部相对两靴向右侧移动的过程。切到正面时注意左右对应滑手本人。","index":132},{"id":"45-06-04","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":6,"part":4,"direction":"右弯","label":"立刃峰值","time":8.441667,"station":93.623091,"length":180,"weather":"clear","layer":"joints","cue":"本弯模拟立刃幅度最大。对照左侧外腿和右侧内腿的屈伸，再看上身朝向。","index":133},{"id":"45-06-05","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":6,"part":5,"direction":"右弯","label":"出弯","time":9.075,"station":101.678734,"length":180,"weather":"clear","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":134},{"id":"45-07-01","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":7,"part":1,"direction":"左弯","label":"换刃","time":9.383059,"station":105.329339,"length":180,"weather":"clear","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":135},{"id":"45-07-02","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":7,"part":2,"direction":"左弯","label":"左杖触雪","time":9.408333,"station":105.625242,"length":180,"weather":"clear","layer":"contact","cue":"左侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":136},{"id":"45-07-03","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":7,"part":3,"direction":"左弯","label":"入弯","time":9.708333,"station":109.143985,"length":180,"weather":"clear","layer":"balance","cue":"从身后看髋部相对两靴向左侧移动的过程。切到正面时注意左右对应滑手本人。","index":137},{"id":"45-07-04","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":7,"part":4,"direction":"左弯","label":"立刃峰值","time":10.433333,"station":117.921821,"length":180,"weather":"clear","layer":"joints","cue":"本弯模拟立刃幅度最大。对照右侧外腿和左侧内腿的屈伸，再看上身朝向。","index":138},{"id":"45-07-05","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":7,"part":5,"direction":"左弯","label":"出弯","time":11.341667,"station":128.391203,"length":180,"weather":"clear","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":139},{"id":"45-08-01","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":8,"part":1,"direction":"右弯","label":"换刃","time":11.602978,"station":131.381535,"length":180,"weather":"clear","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":140},{"id":"45-08-02","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":8,"part":2,"direction":"右弯","label":"右杖触雪","time":11.641667,"station":131.834411,"length":180,"weather":"clear","layer":"contact","cue":"右侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":141},{"id":"45-08-03","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":8,"part":3,"direction":"右弯","label":"入弯","time":11.825,"station":134.023488,"length":180,"weather":"clear","layer":"balance","cue":"从身后看髋部相对两靴向右侧移动的过程。切到正面时注意左右对应滑手本人。","index":142},{"id":"45-08-04","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":8,"part":4,"direction":"右弯","label":"立刃峰值","time":12.283333,"station":139.710072,"length":180,"weather":"clear","layer":"joints","cue":"本弯模拟立刃幅度最大。对照左侧外腿和右侧内腿的屈伸，再看上身朝向。","index":143},{"id":"45-08-05","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":8,"part":5,"direction":"右弯","label":"出弯","time":13.05,"station":148.410416,"length":180,"weather":"clear","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":144},{"id":"45-09-01","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":9,"part":1,"direction":"左弯","label":"换刃","time":13.501711,"station":153.227447,"length":180,"weather":"clear","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":145},{"id":"45-09-02","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":9,"part":2,"direction":"左弯","label":"左杖触雪","time":13.533333,"station":153.579893,"length":180,"weather":"clear","layer":"contact","cue":"左侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":146},{"id":"45-09-03","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":9,"part":3,"direction":"左弯","label":"入弯","time":13.766667,"station":156.300138,"length":180,"weather":"clear","layer":"balance","cue":"从身后看髋部相对两靴向左侧移动的过程。切到正面时注意左右对应滑手本人。","index":147},{"id":"45-09-04","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":9,"part":4,"direction":"左弯","label":"立刃峰值","time":14.158333,"station":161.354407,"length":180,"weather":"clear","layer":"joints","cue":"本弯模拟立刃幅度最大。对照右侧外腿和左侧内腿的屈伸，再看上身朝向。","index":148},{"id":"45-09-05","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":9,"part":5,"direction":"左弯","label":"出弯","time":14.625,"station":167.157727,"length":180,"weather":"clear","layer":"contact","cue":"对比本弯峰值，观察板刃如何回落、两腿怎样收放。再切到跟拍看雪痕。","index":149},{"id":"45-10-01","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":10,"part":1,"direction":"右弯","label":"换刃","time":14.924073,"station":170.354996,"length":180,"weather":"clear","layer":"joints","cue":"比较两块板的翻转时刻。留意腿开始换向后，肩部与上一弯的方向有何不同。","index":150},{"id":"45-10-02","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":10,"part":2,"direction":"右弯","label":"右杖触雪","time":14.941667,"station":170.533816,"length":180,"weather":"clear","layer":"contact","cue":"右侧杖尖落在模拟雪面。对照手腕、肩膀和两条板刃，杖尖接触不表示实测支撑力。","index":151},{"id":"45-10-03","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":10,"part":3,"direction":"右弯","label":"入弯","time":15.316667,"station":174.231054,"length":180,"weather":"clear","layer":"balance","cue":"从身后看髋部相对两靴向右侧移动的过程。切到正面时注意左右对应滑手本人。","index":152},{"id":"45-10-04","route":"45","name":"Iglupiste","cn":"冰屋雪道","turn":10,"part":4,"direction":"右弯","label":"立刃峰值","time":15.883333,"station":179.941621,"length":180,"weather":"clear","layer":"joints","cue":"本弯模拟立刃幅度最大。对照左侧外腿和右侧内腿的屈伸，再看上身朝向。","index":153}],"revision":"a627500d73c55b1d634bedf763ce0178b9de0b4063df87f6f142a213a76de862","hash":"9ffa5f213a16567b0c51285c2e6aea1ecf00da1727001c5ce3662b7271bac319","classroom":"auto","credits":{"terrain":"ARC LAB · Zermatt · Valais DEM\n\nSWISSIMAGE 2023 ©swisstopo · swissALTI3D ©swisstopo · swissALTIRegio 2026 — Bundesamt für Landestopografie swisstopo; Tarquini S., I. Isola, M. Favalli, A. Battistini, G. Dotta (2023). TINITALY, a digital elevation model of Italy with a 10 meters cell size (Version 1.1). Istituto Nazionale di Geofisica e Vulcanologia (INGV). https://doi.org/10.13127/tinitaly/1.1; DGM Österreich, geoland.at; DGM1, Bayerische Vermessungsverwaltung – www.geodaten.bayern.de; DGM1, Baden-Württemberg: LGL, www.lgl-bw.de, dl-de/by-2-0”; RGEAlti, Institut National de l’information géographique et forestière, données originales tétéchargées sur https://geoservices.ign.fr/rgealti#telechargement5m, mise à jour du juillet 2023\n\nhttps://www.swisstopo.admin.ch/en/height-model-swissalti3d\nhttps://www.swisstopo.admin.ch/en/height-model-swissaltiregio\nhttps://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices\n\nThe height grids are resampled and quantised. Lighting, winter surfaces, grooming and the short railway underpass adjustment are visual simulations. This is an educational visualisation, not a route planner.\n\nSWISSIMAGE 2023 ©swisstopo · 35 original 2 m grids were analysed for local relief contrast. No change to terrain elevation.\nhttps://www.swisstopo.admin.ch/en/orthoimage-swissimage-10","pose":"Jurij Hladnik, Igor Petrović, Ivan Bon, Mateja Očić, Vjekoslav Cigrovski and Boris Jerman. 2026. Alpine skiing full-body kinematics (https://doi.org/10.5281/zenodo.22125670), Zenodo record (https://zenodo.org/records/22125670), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Original workbook FullBody_Kinematics_All_runs_raw.xlsx. This is a giant slalom research excerpt. No individual turn has been verified to be a carved turn.","license":"SkiPose · https://github.com/yingtian22/SkiPose\nMIT License\n\nCopyright (c) 2025 Tian\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."}}</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="module">const imagePacks={"audit":false,"index":[0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,4,5,6,7,4,5,6,7,4,5,6,7,4,5,6,7,4,5,6,7,8,9,10,11,8,9,10,11,8,9,10,11,8,9,10,11,8,9,10,11,12,13,14,15,12,13,14,15,12,13,14,15,12,13,14,15,12,13,14,15,16,17,18,19,16,17,18,19,16,17,18,19,16,17,18,19,16,17,18,19,20,21,22,23,20,21,22,23,20,21,22,23,20,21,22,23,20,21,22,23,24,25,26,27,24,25,26,27,24,25,26,27,24,25,26,27,24,25,26,27,28,29,30,31,28,29,30,31,28,29,30,31,28,29,30,31,28,29,30,31,32,33,34,35,32,33,34,35,32,33,34,35,32,33,34,35,32,33,34,35,36,37,38,39,36,37,38,39,36,37,38,39,36,37,38,39,36,37,38,39,40,41,42,43,40,41,42,43,40,41,42,43,40,41,42,43,44,45,46,47,44,45,46,47,44,45,46,47,44,45,46,47,48,49,50,51,48,49,50,51,48,49,50,51,48,49,50,51,48,49,50,51,52,53,54,55,52,53,54,55,52,53,54,55,52,53,54,55,52,53,54,55,56,57,58,59,56,57,58,59,56,57,58,59,56,57,58,59,56,57,58,59,60,61,62,63,60,61,62,63,60,61,62,63,60,61,62,63,60,61,62,63,64,65,66,67,64,65,66,67,64,65,66,67,64,65,66,67,64,65,66,67,68,69,70,71,68,69,70,71,68,69,70,71,68,69,70,71,68,69,70,71,72,73,74,75,72,73,74,75,72,73,74,75,72,73,74,75,72,73,74,75,76,77,78,79,76,77,78,79,76,77,78,79,76,77,78,79,76,77,78,79,80,81,82,83,80,81,82,83,80,81,82,83,80,81,82,83,80,81,82,83,84,85,86,87,84,85,86,87,84,85,86,87,84,85,86,87,88,89,90,91,88,89,90,91,88,89,90,91,88,89,90,91,92,93,94,95,92,93,94,95,92,93,94,95,92,93,94,95,92,93,94,95,96,97,98,99,96,97,98,99,96,97,98,99,96,97,98,99,96,97,98,99,100,101,102,103,100,101,102,103,100,101,102,103,100,101,102,103,100,101,102,103,104,105,106,107,104,105,106,107,104,105,106,107,104,105,106,107,104,105,106,107,108,109,110,111,108,109,110,111,108,109,110,111,108,109,110,111,108,109,110,111,112,113,114,115,112,113,114,115,112,113,114,115,112,113,114,115,112,113,114,115,116,117,118,119,116,117,118,119,116,117,118,119,116,117,118,119,116,117,118,119,120,121,122,123,120,121,122,123,120,121,122,123,120,121,122,123,120,121,122,123,124,125,126,127,124,125,126,127,124,125,126,127,124,125,126,127],"files":[["still/9d492f82c4abc4afe50bac6f.js","sha256-nUkvgsSrxK/lC6xv6YILn/wHrh0Bx+iJcrUt7E+IFwI=",[0,4,8,12]],["still/cd892f1e0767c2e0a035a931.js","sha256-zYkvHgdnwuCgNakxCD2Bx6RY63aHME5KgAQaBsK8HjU=",[1,5,9,13]],["still/1f8f3904dee96d133a46623d.js","sha256-H485BN7pbRM6RmI9bX4ncQ+fH9fclzBEPhCbeJ0MFSY=",[2,6,10,14]],["still/cad83da9823f4f05a4da5d03.js","sha256-ytg9qYI/TwWk2l0Dc4ickyLHjSD68dHDIzqEbuYtYmg=",[3,7,11,15]],["still/aaefc13c7b6cfd76e9df3220.js","sha256-qu/BPHts/Xbp3zIgdybLWtXjiHVdNNvJn8SefJLc8Bs=",[16,20,24,28,32]],["still/031be93c11e4cb13f6d8f0c7.js","sha256-AxvpPBHkyxP22PDHngucWwgszXEdUPHZni3uPsaNr4U=",[17,21,25,29,33]],["still/652f23cbe67dc3e042f0352c.js","sha256-ZS8jy+Z9w+BC8DUsKCM709ALoVf6YxpSMdZMYYbKLiM=",[18,22,26,30,34]],["still/1f92943413c98dc104fa2178.js","sha256-H5KUNBPJjcEE+iF4ct25CvdMTsY91CilNTU4oqYaBOE=",[19,23,27,31,35]],["still/56f771924a7d580b1d3d98c5.js","sha256-Vvdxkkp9WAsdPZjFOcsIzq//cn2rA0Pa6ophOshW8GA=",[36,40,44,48,52]],["still/416ef562d801a1e4d7daedde.js","sha256-QW71YtgBoeTX2u3eszKUw/VwAyYygEC7CLVdd0CM090=",[37,41,45,49,53]],["still/44acd96d3697aeda0e846a5a.js","sha256-RKzZbTaXrtoOhGpaXS6m+69oE5td/egR+ZnVoCbB5I0=",[38,42,46,50,54]],["still/de850d113327c6796c362476.js","sha256-3oUNETMnxnlsNiR2RBA/J9GlnZIQ7EqVsCWtVF8m0BQ=",[39,43,47,51,55]],["still/95a89aa434c1e784df993917.js","sha256-laiapDTB54TfmTkXnJpzfy3TTtfaqZRtsygeHBGvfEE=",[56,60,64,68,72]],["still/732657d26bda477de54ffb11.js","sha256-cyZX0mvaR33lT/sRMWrzfuSQOuVRpdaC1LYfxcYF894=",[57,61,65,69,73]],["still/aa0cc64765c7053c440c72c9.js","sha256-qgzGR2XHBTxEDHLJExYzL6LhNzEbRwICsvIQlVWHMOA=",[58,62,66,70,74]],["still/51b1b167c55da184e01d174f.js","sha256-UbGxZ8VdoYTgHRdPrBv91skW31smKL9CiB/iAUNYeYY=",[59,63,67,71,75]],["still/d913f39dd435af0bb9152b41.js","sha256-2RPzndQ1rwu5FStBmqowELkODnb2EV4htQLM8K+1OzE=",[76,80,84,88,92]],["still/cdc8c2cddc0ad9b5eae3f846.js","sha256-zcjCzdwK2bXq4/hGjVr0Taf1yCJdvbnFQQHsHVmLVa8=",[77,81,85,89,93]],["still/56ea3c22f0b2b00456eafb22.js","sha256-Vuo8IvCysARW6vsi5fM6xqgLiZw+j3PfwrfGMBUtYOw=",[78,82,86,90,94]],["still/2d02d1d781233941b49baff2.js","sha256-LQLR14EjOUG0m6/ytX5WuMozfXimGLEVmn61FeHCimY=",[79,83,87,91,95]],["still/d4d3c001b63342f2b2163520.js","sha256-1NPAAbYzQvKyFjUgiGXBmXb0DSp4wcGXIvpBWiru9xw=",[96,100,104,108,112]],["still/1c7059677a13027d70021c80.js","sha256-HHBZZ3oTAn1wAhyAL/+duNYIxSUAtAb9iev8PQ1FMe0=",[97,101,105,109,113]],["still/d726644f010d3a662ba45d9a.js","sha256-1yZkTwENOmYrpF2aiYXr+yWqHyudeZaXGV7eTk5+Ilo=",[98,102,106,110,114]],["still/cea532e9f6d305f1e97e2964.js","sha256-zqUy6fbTBfHpfilkPCugLLDZZyCbnxIPsLzgrEcAeTM=",[99,103,107,111,115]],["still/d92b26ae9340b67c09b64ff2.js","sha256-2SsmrpNAtnwJtk/ycDACdidnGwmOE+PfAHMiDiZa8CE=",[116,120,124,128,132]],["still/90a66f5abd49207466c5ef6d.js","sha256-kKZvWr1JIHRmxe9tQXrzbQReCgOvEEvu1BjOToKYKSM=",[117,121,125,129,133]],["still/1925740325a605187e43cd8e.js","sha256-GSV0AyWmBRh+Q82OtKyABGG+tPvGNel4ey2SQc0bJTc=",[118,122,126,130,134]],["still/4e62f2a4bc504f82ddff899f.js","sha256-TmLypLxQT4Ld/4mf1sWwH2Ecs1p036fOwz55O0iMqhY=",[119,123,127,131,135]],["still/15bbe2c82a818981cabe3d03.js","sha256-FbviyCqBiYHKvj0DrMl1yey6WkvY1FRY2r2c1x9jFvc=",[136,140,144,148,152]],["still/e7c696edd862e9ea0443fca4.js","sha256-58aW7dhi6eoEQ/ykwV55kUWJV9/iB6LrXX7B7Q53foE=",[137,141,145,149,153]],["still/f7ea1481f009677722de828f.js","sha256-9+oUgfAJZ3ci3oKPI/Yec7HBFVHW6h3oxXFjB+nfLAI=",[138,142,146,150,154]],["still/3353df00810c8571ded47eec.js","sha256-M1PfAIEMhXHe1H7sgedfnzhIm8TxJd6lwZc1Ks46zHg=",[139,143,147,151,155]],["still/ba8099e3fe058a035cf3e0db.js","sha256-uoCZ4/4FigNc8+DbKM0Uwdh5BxfX5x377+c+ihvap6w=",[156,160,164,168,172]],["still/cfcfc7e6d10a88e9ddc51c39.js","sha256-z8/H5tEKiOndxRw5Wz2FxQ0K2ffO5SLIe7dLnh/TD6A=",[157,161,165,169,173]],["still/9afd8f6496b698d60544d0a6.js","sha256-mv2PZJa2mNYFRNCm3lhuontvkv8CWcIesDTKQadwdMg=",[158,162,166,170,174]],["still/b780e1b4be3f5b202d81369e.js","sha256-t4DhtL4/WyAtgTaePQhuRxUWsR6PP2xSzT01ZY6hgBk=",[159,163,167,171,175]],["still/d6a6d92b221386df5ef72aaf.js","sha256-1qbZKyITht9e9yqvhk7itaeH72yINEBU0x0yF2U1O5w=",[176,180,184,188,192]],["still/206254b7c87d1704afeec7a4.js","sha256-IGJUt8h9FwSv7seksP1OlJqIPwZwFfTV9IdSeeJxx78=",[177,181,185,189,193]],["still/4bf7d88a1e09a9c7fdae461b.js","sha256-S/fYih4Jqcf9rkYbNt435FhSVW3Wn2BXk/J/GcRUXCk=",[178,182,186,190,194]],["still/310ffeabd4bd7cfd373e8ad7.js","sha256-MQ/+q9S9fP03PorXsnaxewAOt2Gm4RpWFSGlrKvj3TY=",[179,183,187,191,195]],["still/94b27367f87dff073daf5987.js","sha256-lLJzZ/h9/wc9r1mHidMZPHjw21/iUWMXlLihGVgvkqE=",[196,200,204,208]],["still/6e9c9b3f3b53760bfc182b81.js","sha256-bpybPztTdgv8GCuB2Al05T+36uvIcS7GsvEEa8MGLtk=",[197,201,205,209]],["still/7793f59f95783e891c2b345e.js","sha256-d5P1n5V4PokcKzReNN6xSoowdlCMaz3GNT/+Js2iunE=",[198,202,206,210]],["still/81880e2b0aaeca0b7fb86203.js","sha256-gYgOKwquygt/uGID5kVScWbDHD0ZQJyvsu2LYL0znFM=",[199,203,207,211]],["still/1689de3fa2a372db2af86fef.js","sha256-FoneP6Kjctsq+G/vpE1T2r39mgljBsh6F5RtR9RaBww=",[212,216,220,224]],["still/bc2aa5e36c6f6ee4a0814e8d.js","sha256-vCql42xvbuSggU6Nw7b4zo/O8tfgo50EF2HSpsi1wg0=",[213,217,221,225]],["still/58e2c764a3df6ade17a60e7b.js","sha256-WOLHZKPfat4Xpg57Loa8+C2fDb8dHkqPpOE3s6w8QH8=",[214,218,222,226]],["still/107470394d30c3739ba76a30.js","sha256-EHRwOU0ww3Obp2owrvGoesavq9ZCbpiTmX0YhOPblzg=",[215,219,223,227]],["still/a59d0af13695a09630dea801.js","sha256-pZ0K8TaVoJYw3qgBoSSs9TAwd8+x9c0mAz2S9YvSons=",[228,232,236,240,244]],["still/7cb0aa13ffd1354b8765df87.js","sha256-fLCqE//RNUuHZd+HExWi4p4cK4SUQWhKEapbLu/6KYk=",[229,233,237,241,245]],["still/1c95779e486f201c70fc0365.js","sha256-HJV3nkhvIBxw/ANl46rO/58jH7ZB2fsBsHwm3hGAzQU=",[230,234,238,242,246]],["still/d285157bdaac549265192207.js","sha256-0oUVe9qsVJJlGSIHU3ssgavL4O4ds/99GoFSuX7oyPw=",[231,235,239,243,247]],["still/dffebb0f519eb27b7a6590dd.js","sha256-3/67D1Gesnt6ZZDdyr0QfqYcI2VhU1AZc77uFFvH3Os=",[248,252,256,260,264]],["still/8b32c82c2792ca727c5e9753.js","sha256-izLILCeSynJ8XpdTVkz8IFrOqL9P2adufi5DRVbGexo=",[249,253,257,261,265]],["still/8b1d40a79badea77f94dafbe.js","sha256-ix1Ap5ut6nf5Ta++3RlQWUY4xNOPfw5enehVMxNhFxw=",[250,254,258,262,266]],["still/d566c69cdefd79b3d257fef5.js","sha256-1WbGnN79ebPSV/71DqodksRabd/lQc7avJCwwg1g+CI=",[251,255,259,263,267]],["still/b68806f061a767acf5a6b3df.js","sha256-togG8GGnZ6z1prPffM9TYwSH4ZU93z/lbxHQWRs4zG0=",[268,272,276,280,284]],["still/f2707c7c4bc3d2900572efdc.js","sha256-8nB8fEvD0pAFcu/c7AsIxTftDa6PaKUNGhnANI+4Izk=",[269,273,277,281,285]],["still/b6cfc3048b9187f1a1106c23.js","sha256-ts/DBIuRh/GhEGwjXBnJjuCUbZLkPxHnOOeLmBX4L1I=",[270,274,278,282,286]],["still/462d9aaba4cc402229f83dfc.js","sha256-Ri2aq6TMQCIp+D38yBkxmlENT6MwW3dazch9RlW5RlA=",[271,275,279,283,287]],["still/11d23a75610b2ce3abffd497.js","sha256-EdI6dWELLOOr/9SXyPT7i7Y7PcW4gfJBCnT5xPKccVA=",[288,292,296,300,304]],["still/550d87864ec2816f75616530.js","sha256-VQ2Hhk7CgW91YWUwgQbwcr3hE4Hw4DcsigJcUBomDzc=",[289,293,297,301,305]],["still/34d0e335fa360bef66cf52d5.js","sha256-NNDjNfo2C+9mz1LVMLglalUbKKcxUj+Hb0XYZIPofDU=",[290,294,298,302,306]],["still/e2611b7f34186bfb75f661fd.js","sha256-4mEbfzQYa/t19mH9MDzZjbL+xcBff7/HtO5M8BBFrMQ=",[291,295,299,303,307]],["still/9876fc6fb9b4186e4326dc0f.js","sha256-mHb8b7m0GG5DJtwPc+keMmIfVxHEh1NKalCaKJKzyL4=",[308,312,316,320,324]],["still/a81d5f9a12796764604c2dfb.js","sha256-qB1fmhJ5Z2RgTC37ZFulZsX5LYK+gvo5cYmVOltCpPU=",[309,313,317,321,325]],["still/ceb5f8e30820f18e0475fd0e.js","sha256-zrX44wgg8Y4Edf0OpsL9PcBSTXmuwA8slTJKTxslbl4=",[310,314,318,322,326]],["still/dc87692c46c6ebce057f6453.js","sha256-3IdpLEbG684Ff2RTB0FszCYlJcWN6ncau8JCUweZ4Y8=",[311,315,319,323,327]],["still/a03666b4f2c406ec2c0cd89f.js","sha256-oDZmtPLEBuwsDNifdLJ9MMJPEBCHbQXBFrT84UQNroY=",[328,332,336,340,344]],["still/d55262130b405e1c4d13df74.js","sha256-1VJiEwtAXhxNE990S0BOODkj6X8F6gPjhjFDqsUjodc=",[329,333,337,341,345]],["still/6ec303d030c2b4ec03e6440c.js","sha256-bsMD0DDCtOwD5kQMjelIJv7AB1Izokw5+lKsHHaXbsA=",[330,334,338,342,346]],["still/8ccef7fd1eb69ae2ee9ae646.js","sha256-jM73/R62muLumuZGP8pz0nLSTyjHkNSCYzDIQGUUy6o=",[331,335,339,343,347]],["still/a04702c811a8d8967e56ddf9.js","sha256-oEcCyBGo2JZ+Vt35lP5c8J6ophohGcwo7YovPXswfbQ=",[348,352,356,360,364]],["still/14ec82a34054ff57f7fdacef.js","sha256-FOyCo0BU/1f3/azvzY5V175mP7lPZkiIdkQxDVynvog=",[349,353,357,361,365]],["still/b6429a4e90cfe0a2da564871.js","sha256-tkKaTpDP4KLaVkhx//zAJR/eSAv6F8PExDgeV3LlbKs=",[350,354,358,362,366]],["still/ae4e41813e9442280863022f.js","sha256-rk5BgT6UQigIYwIv3/UIgOQ7OFELJ2gnjrup0S1jFRM=",[351,355,359,363,367]],["still/ff6c812ffeca5ba85d80e03e.js","sha256-/2yBL/7KW6hdgOA+JNasw2yP5HhYRAL6gISAiDlxrE4=",[368,372,376,380,384]],["still/0f6683b1684bb01ff3a35167.js","sha256-D2aDsWhLsB/zo1FnB0wkODOYpI9eGPjtn9V8tEVeDWE=",[369,373,377,381,385]],["still/3056809c65f1a5dd7b88b112.js","sha256-MFaAnGXxpd17iLESVjVlzn1FAYT+/iqIlR+rrXG/qcg=",[370,374,378,382,386]],["still/40c9ced4c180dd81e6ee980c.js","sha256-QMnO1MGA3YHm7pgM8MvMhowdeMdsGW2/wOzrZZNviR0=",[371,375,379,383,387]],["still/b1bbc76507bb1f30be1d658e.js","sha256-sbvHZQe7HzC+HWWOyGUlkdLERZYxiUrFFzZ4j4GaKks=",[388,392,396,400,404]],["still/a5d7ab937e706da3c0e23b39.js","sha256-pderk35wbaPA4js56pRblpO35RGviZaSThEtXI4tDO4=",[389,393,397,401,405]],["still/7481ba1adaa8366b11d4ebac.js","sha256-dIG6GtqoNmsR1Ousadp5iSTdueWG3vZ0emUukdEQ+Qk=",[390,394,398,402,406]],["still/4a88b4b01a7fc14ec01d6c8e.js","sha256-Soi0sBp/wU7AHWyO7LX7VKLZdyz7grThvWEaRE6msr0=",[391,395,399,403,407]],["still/7711a30af100916d01de2c95.js","sha256-dxGjCvEAkW0B3iyVwXTEmXFoc3Sb3RiR6rJ7waOFlzg=",[408,412,416,420]],["still/69695d4e6da55e66d6eb1e01.js","sha256-aWldTm2lXmbW6x4Bct8803PXdIBFeT/eTD0/9ZZAVSI=",[409,413,417,421]],["still/6b45b9faf934fd84051e01e2.js","sha256-a0W5+vk0/YQFHgHiGA7Q0B6wJO/tvXEsT+DIZNqWG1U=",[410,414,418,422]],["still/8065aa1f5105b902679f232e.js","sha256-gGWqH1EFuQJnnyMuOm5yV2BMVoIj12fiVxOSQLT+KIs=",[411,415,419,423]],["still/9e6ce89f6d0bbcddaf57cadd.js","sha256-nmzon20LvN2vV8rdjptOcJLAbU7PVjQUCge40gpQsNU=",[424,428,432,436]],["still/eab0a8ee48850c3ee39e3eeb.js","sha256-6rCo7kiFDD7jnj7rFRNXXOjfibHZSi5Qcobc/kgAP6Y=",[425,429,433,437]],["still/b539b05ae42cc982f2a7688b.js","sha256-tTmwWuQsyYLyp2iL7XavZQ3N6cqHr5Xbs6Kfinnq92U=",[426,430,434,438]],["still/4dad02696021b0d7e86ed197.js","sha256-Ta0CaWAhsNfobtGXrXizw20v/UtuFp7/QJxAXIgkUec=",[427,431,435,439]],["still/d879f24c2eaa3bed8fd17460.js","sha256-2HnyTC6qO+2P0XRgZSjShit4O258mAG5V7W4AP9/zEA=",[440,444,448,452,456]],["still/fbdfdcc1f474ea5278c8cf74.js","sha256-+9/cwfR06lJ4yM90TH8xVxCYbwY+wsS7SHLVCFeLuMc=",[441,445,449,453,457]],["still/f3568f765272d163adb802d5.js","sha256-81aPdlJy0WOtuALVF90kRG/Vudhw5oN9GkaGNjwh8ao=",[442,446,450,454,458]],["still/5f7132b3f6a35626ff3e2036.js","sha256-X3Eys/ajVib/PiA2PcDbFAd6sSWolDsPoGGu0K3z1Ww=",[443,447,451,455,459]],["still/eddb4381f75628c616460e18.js","sha256-7dtDgfdWKMYWRg4Ylh+tMkKE7o9rqVspiZrBMrd5x4U=",[460,464,468,472,476]],["still/d66fbd32f9ea7bb0525e879a.js","sha256-1m+9Mvnqe7BSXoeavZhtXKib+cdn2EmjdDuF1Fc1NSQ=",[461,465,469,473,477]],["still/6fc5ee2316fbbdc8670eb351.js","sha256-b8XuIxb7vchnDrNR2Pi0R9hoKmGvmU9ldxyrpgHTnP8=",[462,466,470,474,478]],["still/6d6edc967439f47570e3beb2.js","sha256-bW7clnQ59HVw476yAy36NIAjB9fveRql/OjJOrgMaXI=",[463,467,471,475,479]],["still/857f47d9e37bf13ab0c55188.js","sha256-hX9H2eN78TqwxVGIbZbAC5wEe/jA1pKfJUKPsak4T2k=",[480,484,488,492,496]],["still/0954c903f382c3f63903352d.js","sha256-CVTJA/OCw/Y5AzUtQOzgUkF46ikjppTyubSsCWhxmVs=",[481,485,489,493,497]],["still/0602fef2a4847f527d49859c.js","sha256-BgL+8qSEf1J9SYWcegAzIik1/1z2KIQwFTsB/SI3dvs=",[482,486,490,494,498]],["still/ef53b7ca30bd8d0d68a7e3a7.js","sha256-71O3yjC9jQ1op+On7V2a8EtemSisTGROL4Zixz04HIE=",[483,487,491,495,499]],["still/bffbfb2ea32955672b0f8fe1.js","sha256-v/v7LqMpVWcrD4/h47omBHFzYAWwGQIbCxwRSb4jFXI=",[500,504,508,512,516]],["still/735b5ab9d2b0beafb331cc61.js","sha256-c1taudKwvq+zMcxhUpw3UCRMfufq6tEJeajmpmWGpRw=",[501,505,509,513,517]],["still/7c66876a2019cc314137f206.js","sha256-fGaHaiAZzDFBN/IGJfQpyuyQdf1YChUkGHbkdBUYYJ4=",[502,506,510,514,518]],["still/2148d760f6c51b8da83423a6.js","sha256-IUjXYPbFG42oNCOmxRqhTSYTtnIpIedBrd0LyegH5gk=",[503,507,511,515,519]],["still/dae42ffc51b65796e7539f1e.js","sha256-2uQv/FG2V5bnU58e9V0MWRvwVRC1uTAJG25YaC2A82s=",[520,524,528,532,536]],["still/7a1adab41e35c73b24a8ef44.js","sha256-ehratB41xzskqO9EKXX+of6TN0vadK9o3ZVf5KSsKrk=",[521,525,529,533,537]],["still/883dcbac80f7a46215419faf.js","sha256-iD3LrID3pGIVQZ+vpe4tSi0WEzZ3WW01+EyhumtSge8=",[522,526,530,534,538]],["still/8b0e4c743900936f73aeaa96.js","sha256-iw5MdDkAk29zrqqW1S65ws4mFmbM/PGdf59yAhckWp0=",[523,527,531,535,539]],["still/8e2bcb2e47e238d04e4dcc23.js","sha256-jivLLkfiONBOTcwjo866UuAgCAs8PGF9/I84I2vigNg=",[540,544,548,552,556]],["still/45b70525c39e5deeec329dd5.js","sha256-RbcFJcOeXe7sMp3Vfm1bj4+bl62WzD1d6CMhsJ2rIAY=",[541,545,549,553,557]],["still/2a3c2f571015e7e6d6039338.js","sha256-KjwvVxAV5+bWA5M4lwTfrVcTeJ4gYAAsjSBZxmlK2r8=",[542,546,550,554,558]],["still/423504a13836c0dba2233167.js","sha256-QjUEoTg2wNuiIzFnLp9+PkAOEs/C9+GPBuUWJ3n3x40=",[543,547,551,555,559]],["still/5c9ffcfeb8c51473e799df60.js","sha256-XJ/8/rjFFHPnmd9g2cmTvRmSqDklhMbgwk257h2ajUY=",[560,564,568,572,576]],["still/68ac06b69636ba9583916e45.js","sha256-aKwGtpY2upWDkW5FsqDfQS6z5+NqfL6mtEJcvZRZ10E=",[561,565,569,573,577]],["still/2aadc3f3ccfffb526f86dc33.js","sha256-Kq3D88z/+1Jvhtwzsu/fYgIK5blNfewxGYcwfDOsQK0=",[562,566,570,574,578]],["still/5f859950c6703ad0ddedc870.js","sha256-X4WZUMZwOtDd7chwkwR3xVPDD6WHZTcldHSvDgcejXk=",[563,567,571,575,579]],["still/5f033f64c7df94964147386c.js","sha256-XwM/ZMfflJZBRzhsdER9DpWpP4cd3UfxLHo+P0gdPeY=",[580,584,588,592,596]],["still/b9254e8f4d55649b35d7ccb3.js","sha256-uSVOj01VZJs118yzRWZsnrPh8TwqvHHL2fwuPY8RxsY=",[581,585,589,593,597]],["still/b95898c378cbd6c47742eadd.js","sha256-uViYw3jL1sR3QurdEYCWpdOMhDOcifCDA9SFv2vLax0=",[582,586,590,594,598]],["still/a2f41a8419cf12d065764c60.js","sha256-ovQahBnPEtBldkxghvSyBnEYbJCndIl0645WXtHrFHE=",[583,587,591,595,599]],["still/96919eddfea280c480a65fc1.js","sha256-lpGe3f6igMSApl/BAPjAdLBQ8OCuTAif3L2kzN+cz3I=",[600,604,608,612]],["still/004e75e90669d2beb8df24da.js","sha256-AE516QZp0r643yTanPdjbVcxyuq1kHad+EAOHQ56WT4=",[601,605,609,613]],["still/6a4412ad0a419780c0a93e20.js","sha256-akQSrQpBl4DAqT4g+lgXjmyu5bKn77AIlnj6ibF0RvY=",[602,606,610,614]],["still/2eb2fcd78bdf62f309c39fc5.js","sha256-LrL814vfYvMJw5/FJYkLP4UO5C/G7i0g3LYi75JktnE=",[603,607,611,615]]]};
+// Inline in the network edition only. Pack filenames and SRI values come
+// from the build, never from the URL, a note or the imported review data.
+const imageSource=(()=>{
+ const packed=[]
+ const requested=new WeakMap(),pending=new Map(),loaded=new Map()
+ const banner=document.createElement('div')
+ banner.id='packet-state'
+ banner.hidden=true
+ banner.setAttribute('role','status')
+ const copy=document.createElement('span'),again=document.createElement('button')
+ again.type='button'
+ again.textContent='重新载入'
+ again.addEventListener('click',()=>location.reload())
+ banner.append(copy,again);document.body.appendChild(banner)
+ let active=0,issue=false,timer=0
+ const getSlot=i=>imagePacks.index[i]
+ function state(){
+  clearTimeout(timer)
+  if(issue){
+   copy.textContent='图片下载或校验未完成，请检查网络。'
+   again.hidden=false;banner.hidden=false
+  }else if(!active)banner.hidden=true
+  else timer=setTimeout(()=>{
+   copy.textContent='正在载入当前示范…';again.hidden=true;banner.hidden=false
+  },480)
+ }
+ function once(batch){
+  const [name,signature,slots]=imagePacks.files[batch]
+  return new Promise((resolve,reject)=>{
+   const script=document.createElement('script')
+   let ok=false
+   const finish=()=>{
+     clearTimeout(deadline)
+     script.onerror=script.onload=null
+     script.remove()
+     if(ok)resolve();else reject(Error('机位图包未能加载或未通过完整性校验'))
+   }
+   const deadline=setTimeout(finish,75000)
+   script.capture=images=>{
+    if(!Array.isArray(images)||images.length!==slots.length||!images.every(v=>typeof v==='string'&&v.startsWith('UklGR')))return
+    for(let j=0;j<images.length;j++)packed[slots[j]]=images[j]
+    ok=true
+   }
+   script.onload=finish;script.onerror=finish
+   script.integrity=signature;script.referrerPolicy='no-referrer'
+   script.crossOrigin='anonymous'
+   script.src='./'+name
+   document.head.appendChild(script)
+  })
+ }
+ function prepare(batch){
+  if(loaded.has(batch))return Promise.resolve()
+  if(pending.has(batch))return pending.get(batch)
+  const started=(async()=>{
+   try{
+    try{await once(batch)}
+    catch{await new Promise(ready=>setTimeout(ready,440));await once(batch)}
+    loaded.set(batch,true)
+    if(!imagePacks.audit&&loaded.size>10){
+     const old=loaded.keys().next().value
+     for(const i of imagePacks.files[old][2])delete packed[i]
+     loaded.delete(old)
+    }
+   }finally{pending.delete(batch)}
+  })()
+  pending.set(batch,started)
+  return started
+ }
+ const paint=(img,i)=>{
+  requested.set(img,i)
+  const apply=()=>{
+    if(requested.get(img)!==i)return
+    if(!packed[i])throw Error('未获得指定画面')
+    img.src='data:image/webp;base64,'+packed[i]
+    img.removeAttribute('aria-busy')
+  }
+  if(packed[i]){apply();return}
+  img.removeAttribute('src')
+  img.setAttribute('aria-busy','true')
+  active++;state()
+  prepare(getSlot(i)).then(apply).catch(()=>{
+    if(requested.get(img)===i){issue=true;img.removeAttribute('aria-busy')}
+  }).finally(()=>{active--;state()})
+ }
+ const all=async onCount=>{
+  let next=0,done=0
+  async function fill(){
+   while(next<imagePacks.files.length){
+    const id=next++
+    await prepare(id)
+    done+=imagePacks.files[id][2].length
+    onCount(done)
    }
   }
-  await Promise.all([read(),read(),read()]);
-  const files=new Blob(decoded,{type:'text/html;charset=utf-8'});decoded.length=0;
-  const page=await files.text();
-  document.open();document.write(page);document.close();
- }catch(e){status.textContent=e.message||'课件加载中断，请稍后重试。';document.querySelector('#again').hidden=false}
-})();
-</script></body></html>
+  try{await Promise.all([fill(),fill(),fill()])}
+  catch(err){issue=true;state();throw err}
+  Object.freeze(packed)
+ }
+ return {paint,all,packed}
+})()
+
+;
+export const states=['未看','观察中','需调整','已看过']
+export const limit=1200
+export const maxJson=1536*1024
+const marker='arc-turns-notes'
+const schema=1
+function verify(value,msg='记录格式不正确。请使用逐弯观察台导出的 JSON。'){
+  if(!value)throw Error(msg)
+}
+function fields(value,names){
+  verify(value&&typeof value==='object'&&!Array.isArray(value))
+  verify(Object.keys(value).length===names.length&&names.every(key=>Object.hasOwn(value,key)))
+}
+function cleanNote(s){
+  verify(typeof s==='string'&&s.length<=limit&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(s),'备注内容过长或含有不可用字符。')
+  return s
+}
+export function journal(items,revision,access){
+  const keys=new Set(items.map(x=>x.id))
+  const key=marker+'.v'+schema+'.'+revision
+  const empty=Object.freeze({status:states[0],note:''})
+  let records=new Map(),previous=null
+  let cached=null,storage=null,locked='',volatile=false,changed=0
+  function parse(text){
+    verify(typeof text==='string'&&text.length>0&&text.length<=maxJson&&new TextEncoder().encode(text).length<=maxJson,
+      '文件为空或超过 1.5 MiB。')
+    let data
+    try{data=JSON.parse(text)}catch{throw Error('无法读取 JSON。请检查文件是否完整。')}
+    fields(data,['format','version','revision','rows'])
+    verify(data.format===marker&&data.version===schema,'记录类型或版本不匹配。')
+    verify(data.revision===revision,'这份记录对应另一套滑行动作或时刻，无法合并。')
+    verify(Array.isArray(data.rows)&&data.rows.length<=keys.size)
+    const result=new Map()
+    for(const row of data.rows){
+      fields(row,['id','status','note'])
+      verify(keys.has(row.id)&&!result.has(row.id),'记录中有重复或不存在的时刻。')
+      verify(states.includes(row.status),'记录中有未知的观察状态。')
+      const note=cleanNote(row.note)
+      verify(row.status!==states[0]||note.length>0,'记录中存在空白条目。')
+      result.set(row.id,Object.freeze({status:row.status,note}))
+    }
+    return result
+  }
+  function json(pretty=false){
+    const rows=[]
+    keys.forEach(id=>{if(records.has(id))rows.push({id,...records.get(id)})})
+    return JSON.stringify({format:marker,version:schema,revision,rows},null,pretty?2:0)
+  }
+  function open(){
+    try{
+      storage=access()
+      cached=storage.getItem(key)
+    }catch{
+      storage=null
+      locked='浏览器未启用本机存储'
+      return
+    }
+    if(cached!==null)try{records=parse(cached)}
+    catch{locked='原记录无法读取，已保留原数据'}
+  }
+  function commit(){
+    changed++
+    volatile=true
+    if(locked||!storage)return
+    const data=json()
+    try{
+      if(storage.getItem(key)!==cached){
+        locked='另一窗口修改了记录，已停止覆盖'
+        return
+      }
+      storage.setItem(key,data)
+      cached=data
+      volatile=false
+    }catch{locked='本机存储不可用，记录仅在当前页'}
+  }
+  function get(id){verify(keys.has(id));return records.get(id)||empty}
+  function update(id,status,note){
+    const prior=get(id)
+    verify(states.includes(status))
+    cleanNote(note)
+    if(prior.status===status&&prior.note===note)return
+    if(status===states[0]&&!note)records.delete(id)
+    else records.set(id,Object.freeze({status,note}))
+    previous=null
+    commit()
+  }
+  function preview(text){
+    const rows=parse(text)
+    verify(rows.size>0,'这份备份还没有个人记录。')
+    let adds=0,replaced=0
+    for(const [id,row] of rows){
+      const prev=records.get(id)
+      if(!prev)adds++
+      else if(row.status!==prev.status||row.note!==prev.note)replaced++
+    }
+    const readyAt=changed
+    return {adds,replaced,total:rows.size,
+      apply(allowReplace=false){
+        verify(readyAt===changed,'本机记录刚发生变更，请重新选择文件。')
+        verify(!replaced||allowReplace,'请先确认替换有冲突的记录。')
+        verify(adds+replaced>0,'备份内容和本机一致。')
+        previous=new Map(records)
+        rows.forEach((value,id)=>records.set(id,value))
+        commit()
+      }}
+  }
+  function undo(){
+    verify(previous,'当前没有可撤销的导入。')
+    records=previous
+    previous=null
+    commit()
+  }
+  function otherTab(){
+    if(locked||!storage)return
+    try{
+      if(storage.getItem(key)!==cached)locked='另一窗口修改了记录，已停止覆盖'
+    }catch{locked='浏览器未启用本机存储'}
+  }
+  open()
+  return {key,get,update,preview,undo,json,otherTab,
+    get hasUndo(){return previous!==null},
+    get size(){return records.size},
+    get warning(){return locked},
+    get dirty(){return volatile},
+    counts(){
+      const c=[items.length,0,0,0]
+      records.forEach(x=>{c[0]--;c[states.indexOf(x.status)]++})
+      return c
+    }}
+}
+export function routeURL(row,view,filename,pilot=false){
+  const angle=pilot?'eyes':view==='quad'?'face':view
+  const layer=angle==='edge'?'contact':angle==='eyes'?null:row.layer
+  const hash=[pilot?'free':'flow',row.route,angle,row.weather,+row.time.toFixed(6)]
+  if(layer)hash.push(layer)
+  return filename+'#'+hash.join('/')
+}
+
+const el=id=>document.getElementById(id)
+const all=(selector,root=document)=>Array.from(root.querySelectorAll(selector))
+const {items,revision,classroom,credits}=JSON.parse(el('index-data').textContent)
+const db=journal(items,revision,()=>window.localStorage)
+const routes=['36','37','45']
+const cameras=['face','tail','edge','eyes','quad']
+const cameraName=['正面','跟拍','刃边','雪镜','同屏']
+const icons=['blank','observe','flag','yes']
+const turns=[...new Set(items.map(t=>t.id.slice(0,5)))].map(code=>items.filter(t=>t.id.startsWith(code+'-')))
+const routesOf=route=>turns.filter(group=>group[0].route===route)
+const turnOf=item=>turns.find(row=>row.includes(item))
+const pad=x=>String(x).padStart(2,'0')
+const clock=t=>pad(Math.floor(t/60))+':'+(t%60).toFixed(3).padStart(6,'0')
+const icon=name=>'<svg aria-hidden="true"><use href="#ic-'+name+'"/></svg>'
+const press=(button,active)=>button.setAttribute('aria-pressed',String(active))
+const mainFile=classroom==='index'||(classroom==='auto'&&(/^https?:$/.test(location.protocol)||location.pathname.endsWith('/turns-review.html')))
+  ?'./index.html':'./双板滑雪学院.html'
+if(mainFile==='./index.html'){
+  el('home').href=mainFile
+  el('home').title='回到滑雪学院'
+  el('home').setAttribute('aria-label','回到滑雪学院')
+}
+const large=el('enlarge'),archive=el('archive'),guide=el('guide')
+const scope=el('scope'),notes=el('note'),phaseBar=el('phases')
+const curve=el('turns'),strip=el('ribbon')
+let item=items.find(k=>k.label==='立刃峰值')||items[0],view='face'
+let filter='all',pending=null,stamp=0,toastTimer
+const filtered=row=>filter==='all'||db.get(row.id).status===filter
+const saved=row=>db.get(row.id).status===states[3]
+const txt=(id,text)=>{if(el(id).textContent!==text)el(id).textContent=text}
+const feedback=msg=>{
+  clearTimeout(toastTimer)
+  txt('toast',msg)
+  el('toast').hidden=false
+  toastTimer=setTimeout(()=>{el('toast').hidden=true},3400)
+}
+function button(text,title,where,action){
+  const b=document.createElement('button')
+  b.type='button';b.textContent=text;b.title=title;b.setAttribute('aria-label',title)
+  b.addEventListener('click',action)
+  where.append(b)
+  return b
+}
+function openDialog(box){
+  if(box.open)return
+  box.showModal()
+  box.scrollTop=0
+  document.body.classList.add('dialogOpen')
+}
+for(const box of [large,archive,guide]){
+  box.addEventListener('close',()=>{
+    if(box===large){el('bigPhotos').replaceChildren();pointers.clear()}
+    if(box===archive)cancelImport()
+    document.body.classList.remove('dialogOpen')
+  })
+  all('[data-close]',box).forEach(b=>b.addEventListener('click',()=>box.close()))
+}
+function restoreHash(){
+  const params=new URLSearchParams(location.hash.slice(1))
+  const selected=items.find(c=>c.id===params.get('turn'))
+  if(selected){
+    item=selected;filter='all'
+    view=cameras.includes(params.get('view'))?params.get('view'):'face'
+  }
+}
+function syncHash(){
+  const next='#turn='+item.id+'&view='+view
+  if(location.hash!==next){
+    try{history.replaceState(null,'',next)}
+    catch{location.hash=next}
+  }
+}
+function moveTo(row){
+  if(!row)return
+  item=row
+  render()
+}
+function sibling(step,wrap=false){
+  const rows=items.filter(row=>filtered(row)&&row.index!==item.index)
+  if(step<0)rows.reverse()
+  return rows.find(row=>(row.index-item.index)*step>0)||(wrap?rows[0]:null)
+}
+function shift(step){moveTo(sibling(step,filter!=='all'))}
+function selectGroup(group){
+  const matches=group.filter(filtered)
+  moveTo(matches.find(k=>k.label===item.label)||matches.find(k=>k.layer===item.layer)||matches[0])
+}
+function adjacent(step){
+  const start=turns.indexOf(turnOf(item))
+  for(let i=start+step;i>=0&&i<turns.length;i+=step)if(turns[i].some(filtered))return turns[i]
+}
+function skipTurn(step){
+  const row=adjacent(step)
+  if(row)selectGroup(row)
+}
+function filterBy(value){
+  filter=value
+  if(!items.some(filtered)){
+    filter='all';feedback('该状态已全部处理，已显示全部时刻。')
+  }
+  if(!filtered(item))item=items.find(r=>r.route===item.route&&filtered(r))||items.find(filtered)
+  render()
+}
+function chooseCamera(camera){
+  if(!cameras.includes(camera))return
+  view=camera
+  render()
+}
+for(const id of routes){
+  const rows=items.filter(i=>i.route===id)
+  const route=rows[0]
+  const b=button('',id+' 号道 '+route.cn,el('routes'),()=>{
+    const eligible=rows.filter(filtered)
+    moveTo(eligible.find(i=>i.label===item.label)||eligible[0])
+  })
+  b.dataset.route=id
+  const number=document.createElement('b')
+  number.textContent=id
+  b.append(number,document.createTextNode(route.cn))
+}
+for(const root of [el('views'),el('bigViews')]){
+  cameras.forEach((key,i)=>{
+    const b=button(cameraName[i],(key==='eyes'?'雪镜第一人称':cameraName[i])+'（'+(i+1)+'）',root,()=>chooseCamera(key))
+    b.dataset.view=key
+    if(key==='quad')b.insertAdjacentHTML('afterbegin',icon('grid'))
+  })
+}
+states.forEach((status,i)=>{
+  const b=button(status,'标为'+status,el('states'),()=>{
+    db.update(item.id,status,notes.value)
+    afterEdit()
+  })
+  b.dataset.state=status;b.insertAdjacentHTML('afterbegin',icon(icons[i]))
+})
+for(const value of ['all',...states]){
+  const option=document.createElement('option')
+  option.value=value;scope.append(option)
+}
+scope.addEventListener('change',()=>filterBy(scope.value))
+all('[data-step]').forEach(b=>b.addEventListener('click',()=>shift(Number(b.dataset.step))))
+all('[data-turnstep]').forEach(b=>b.addEventListener('click',()=>skipTurn(Number(b.dataset.turnstep))))
+el('jump').addEventListener('click',()=>{
+  const rows=items.filter(r=>r!==item&&db.get(r.id).status===states[0])
+  if(filter!=='all'&&filter!==states[0])filter='all'
+  moveTo(rows.find(r=>r.index>item.index)||rows[0])
+})
+function trackCurve(){
+  const groups=routesOf(item.route)
+  if(curve.dataset.track===item.route)return
+  curve.replaceChildren()
+  curve.dataset.track=item.route
+  curve.style.setProperty('--n',groups.length)
+  groups.forEach(group=>{
+    const first=group[0]
+    const b=button('','第 '+first.turn+' 弯',curve,()=>selectGroup(group))
+    b.dataset.turn=String(first.turn)
+    b.className=first.direction==='左弯'?'upper':'lower'
+    const badge=document.createElement('span')
+    badge.textContent=pad(first.turn)
+    b.innerHTML='<svg viewBox="0 0 100 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32C17 32 24 18 50 18S83 32 100 32"/></svg>'
+    b.append(badge)
+  })
+}
+function revealTurn(){
+  const active=curve.querySelector('[aria-pressed="true"]')
+  if(!active)return
+  const offset=active.getBoundingClientRect().left-strip.getBoundingClientRect().left
+  if(offset<0||offset+active.offsetWidth>strip.clientWidth){
+    strip.scrollLeft+=offset+(active.offsetWidth-strip.clientWidth)/2
+  }
+}
+function phaseThumbs(){
+  const group=turnOf(item)
+  const channel=view==='quad'?'face':view
+  const key=item.id.slice(0,5)+'-'+channel
+  if(phaseBar.dataset.filmstrip!==key){
+    phaseBar.dataset.filmstrip=key
+    phaseBar.replaceChildren()
+    phaseBar.style.setProperty('--n',group.length)
+    for(const row of group){
+      const b=button('',row.label+' '+clock(row.time),phaseBar,()=>moveTo(row))
+      b.dataset.pose=row.id
+      const image=photo(row,channel)
+      image.alt=''
+      const copy=document.createElement('span'),label=document.createElement('strong'),seconds=document.createElement('small')
+      label.textContent=row.label
+      seconds.textContent=row.time.toFixed(2)+' s'
+      copy.append(label,seconds)
+      const mark=document.createElement('i')
+      b.append(image,copy,mark)
+    }
+  }
+  all('button',phaseBar).forEach((b,i)=>{
+    const row=group[i],status=db.get(row.id).status
+    press(b,row===item)
+    b.disabled=!filtered(row)&&row!==item
+    b.setAttribute('aria-label',row.label+' '+clock(row.time)+' '+status)
+    const tag=b.querySelector('i')
+    tag.dataset.status=status
+    tag.innerHTML=status==='未看'?'':icon(icons[states.indexOf(status)])
+  })
+}
+function counts(){
+  const n=db.counts()
+  const current=items.filter(r=>r.route===item.route)
+  const eligible=items.filter(filtered)
+  const group=turnOf(item)
+  Array.from(scope.options).forEach((option,i)=>{
+    const count=i?n[i-1]:items.length
+    option.textContent=(i?states[i-1]:'全部')+'　'+count
+    option.disabled=!count
+  })
+  scope.value=filter
+  el('jump').disabled=!items.some(k=>k!==item&&db.get(k.id).status===states[0])
+  txt('count',n[3]+' / '+items.length)
+  el('bar').style.width=n[3]/items.length*100+'%'
+  txt('routeStats',current[0].length+' 米　'+routesOf(item.route).length+' 弯')
+  all('[data-route]').forEach(b=>{
+    press(b,b.dataset.route===item.route)
+    b.disabled=!eligible.some(row=>row.route===b.dataset.route)&&b.dataset.route!==item.route
+  })
+  trackCurve()
+  const routesHere=routesOf(item.route)
+  all('button[data-turn]',curve).forEach((b,i)=>{
+    const list=routesHere[i]
+    const done=list.filter(saved).length
+    const caption='第 '+list[0].turn+' 弯，'+list[0].direction+'，已看过 '+done+' / '+list.length
+    b.title=caption;b.setAttribute('aria-label',caption)
+    press(b,list===group)
+    b.classList.toggle('complete',done===list.length)
+    b.classList.toggle('flagged',list.some(k=>db.get(k.id).status===states[2]))
+    b.disabled=!list.some(filtered)&&list!==group
+  })
+  revealTurn()
+  all('[data-step]').forEach(b=>{b.disabled=!sibling(Number(b.dataset.step),filter!=='all')})
+  all('[data-turnstep]').forEach(b=>{b.disabled=!adjacent(Number(b.dataset.turnstep))})
+  all('[data-state]').forEach(b=>press(b,b.dataset.state===db.get(item.id).status))
+  phaseThumbs()
+}
+function photo(row,channel){
+  const pic=document.createElement('img')
+  const slot=cameras.indexOf(channel)
+  imageSource.paint(pic,row.index*4+slot)
+  pic.alt=row.route+' 号道第 '+row.turn+' 弯，'+row.direction+'，'+row.label+'，'+cameraName[slot]+'机位'
+  pic.width=1152;pic.height=648
+  pic.draggable=false
+  pic.addEventListener('error',()=>feedback('图片无法解码。请用支持 WebP 的浏览器重新打开完整文件。'))
+  return pic
+}
+function panel(owner){
+  const quad=view==='quad'
+  owner.classList.toggle('quad',quad)
+  owner.replaceChildren()
+  for(const channel of quad?cameras.slice(0,4):[view]){
+    const image=photo(item,channel)
+    const frame=document.createElement('div')
+    frame.className='field'
+    frame.append(image)
+    if(quad){
+      const focus=button(cameraName[cameras.indexOf(channel)],'单看'+cameraName[cameras.indexOf(channel)],frame,()=>chooseCamera(channel))
+      focus.className='cameraTag'
+      focus.dataset.focus=channel
+    }
+    frame.addEventListener('click',event=>{
+      if(event.target.closest('button'))return
+      if(owner===el('photos'))openImage()
+    })
+    owner.append(frame)
+  }
+}
+function paintStorage(){
+  txt('saved',db.warning?'请导出备份':db.size?'已保存在本机':'本机自动保存')
+  txt('chars',notes.value.length+' / '+limit)
+  el('warning').hidden=!db.warning
+  if(db.warning)txt('warning',db.warning+'。离开前请在「记录」中导出备份。')
+}
+function afterEdit(){
+  paintStorage()
+  if(!items.some(filtered)){
+    filter='all'
+    feedback('这个筛选下已没有其他时刻，现显示全部。')
+  }else if(!filtered(item))feedback('本刻已移出筛选，点下一刻继续。')
+  counts()
+}
+function render(){
+  const group=turnOf(item),part=group.indexOf(item)+1
+  const caption='第 '+pad(item.turn)+' 弯　'+item.direction
+  txt('routeTitle',item.name)
+  el('direction').innerHTML=icon('turn')
+  el('direction').append(document.createTextNode(caption))
+  el('direction').className=item.direction==='右弯'?'mirror':''
+  txt('part','时刻 '+part+' / '+group.length)
+  txt('poseTitle',item.label)
+  txt('cue',item.cue)
+  txt('stamp',clock(item.time)+'　'+item.station.toFixed(1)+' m')
+  el('flow').href=routeURL(item,view,mainFile)
+  el('free').href=routeURL(item,view,mainFile,true)
+  const entry=db.get(item.id)
+  if(notes.value!==entry.note)notes.value=entry.note
+  panel(el('photos'))
+  all('[data-view]').forEach(b=>press(b,b.dataset.view===view))
+  if(large.open)fillLarge()
+  counts()
+  paintStorage()
+  syncHash()
+}
+notes.addEventListener('input',()=>{
+  const cleaned=notes.value.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'')
+  if(cleaned!==notes.value)notes.value=cleaned
+  db.update(item.id,db.get(item.id).status,notes.value)
+  paintStorage()
+})
+window.addEventListener('storage',event=>{
+  if(event.key===db.key||event.key===null){db.otherTab();paintStorage()}
+})
+window.addEventListener('beforeunload',e=>{
+  if(db.dirty){e.preventDefault();e.returnValue=''}
+})
+window.addEventListener('hashchange',()=>{restoreHash();render()})
+
+// A full-window loupe, also available with the keyboard. Keep the chosen
+// image location steady while pinching and constrain both pan axes.
+const area=el('lightArea'),zoomTarget=el('bigPhotos'),pointers=new Map()
+let zoom=1,x=0,y=0,priorPinch=null
+function applyScale(){
+  const maxX=Math.max(0,(zoomTarget.offsetWidth*zoom-area.clientWidth)/2)
+  const maxY=Math.max(0,(zoomTarget.offsetHeight*zoom-area.clientHeight)/2)
+  x=Math.min(maxX,Math.max(-maxX,x));y=Math.min(maxY,Math.max(-maxY,y))
+  zoomTarget.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+zoom+')'
+  txt('resetScale',Math.round(zoom*100)+'%')
+  el('minus').disabled=zoom<=1
+  el('plus').disabled=zoom>=4
+  area.classList.toggle('grab',zoom>1)
+}
+function fit(reset=false){
+  if(!large.open)return
+  if(reset){zoom=1;x=y=0;pointers.clear()}
+  const narrow=view==='quad'&&area.clientHeight>area.clientWidth*1.55
+  const ratio=narrow?4/9:16/9
+  const width=Math.min(area.clientWidth,area.clientHeight*ratio)
+  zoomTarget.classList.toggle('portraitGrid',narrow)
+  zoomTarget.style.width=width+'px'
+  zoomTarget.style.height=width/ratio+'px'
+  applyScale()
+}
+function scaleTo(next,cx=0,cy=0){
+  const z=Math.min(4,Math.max(1,next))
+  x=cx-(cx-x)*z/zoom
+  y=cy-(cy-y)*z/zoom
+  zoom=z;applyScale()
+}
+function fillLarge(){
+  txt('lightTitle',item.route+' 号道　'+pad(item.turn)+' 弯　'+item.label+'　'+clock(item.time))
+  panel(zoomTarget);fit(true)
+}
+function openImage(){openDialog(large);fillLarge()}
+el('openLarge').onclick=openImage
+el('minus').onclick=()=>scaleTo(zoom/1.5)
+el('plus').onclick=()=>scaleTo(zoom*1.5)
+el('resetScale').onclick=()=>fit(true)
+function centered(e){
+  const r=area.getBoundingClientRect()
+  return {x:e.clientX-r.x-r.width/2,y:e.clientY-r.y-r.height/2}
+}
+area.addEventListener('wheel',e=>{
+  e.preventDefault()
+  const c=centered(e)
+  scaleTo(zoom*Math.exp(-e.deltaY*.0025),c.x,c.y)
+},{passive:false})
+area.addEventListener('dblclick',e=>{
+  if(e.target.closest('button'))return
+  const c=centered(e)
+  scaleTo(zoom>1?1:2.25,c.x,c.y)
+})
+const pinch=()=>{
+  const [a,b]=Array.from(pointers.values())
+  return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(4,Math.hypot(a.x-b.x,a.y-b.y))}:null
+}
+area.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button')||e.button!==0)return
+  pointers.set(e.pointerId,centered(e))
+  area.setPointerCapture(e.pointerId)
+  priorPinch=pinch()
+})
+area.addEventListener('pointermove',e=>{
+  const old=pointers.get(e.pointerId)
+  if(!old)return
+  const now=centered(e)
+  pointers.set(e.pointerId,now)
+  const p=pinch()
+  if(p&&priorPinch){
+    x+=p.x-priorPinch.x;y+=p.y-priorPinch.y
+    scaleTo(zoom*p.d/priorPinch.d,p.x,p.y)
+  }else{
+    x+=now.x-old.x;y+=now.y-old.y;applyScale()
+  }
+  priorPinch=p
+})
+for(const key of ['pointerup','pointercancel','lostpointercapture'])area.addEventListener(key,e=>{
+  pointers.delete(e.pointerId);priorPinch=pinch()
+})
+window.addEventListener('resize',()=>{fit();revealTurn()})
+
+// Backups are parsed in full before they can replace even a single row.
+function message(value){
+  el('notice').hidden=!value
+  txt('notice',value)
+}
+function cancelImport(){
+  pending=null
+  stamp++
+  el('merge').hidden=true
+  el('allow').checked=false
+  el('import').disabled=false
+  el('undo').hidden=!db.hasUndo
+  el('upload').value=''
+  message('')
+}
+function showLibrary(){
+  txt('storage',db.warning?db.warning+'。离开前请导出 JSON。':'备注仅保存在当前浏览器。更换设备或清理浏览数据前，请先导出备份。')
+  el('breakdown').replaceChildren()
+  const numbers=db.counts()
+  states.forEach((status,i)=>{
+    const count=numbers[i]
+    const b=button('',status+' '+count+' 处',el('breakdown'),()=>{
+      archive.close();filterBy(status)
+    })
+    b.disabled=count===0
+    b.dataset.status=status
+    b.innerHTML=icon(icons[i])+'<span>'+status+'</span><strong>'+count+'</strong>'
+  })
+  el('undo').hidden=!db.hasUndo
+  el('export').disabled=!db.size
+}
+function showArchive(){cancelImport();showLibrary();openDialog(archive)}
+el('backup').onclick=showArchive
+el('ledger').onclick=showArchive
+el('export').onclick=()=>{
+  const data=new Blob([db.json(true)+'\n'],{type:'application/json'})
+  const url=URL.createObjectURL(data)
+  const a=document.createElement('a')
+  a.download='逐弯观察记录-'+new Date().toISOString().slice(0,10)+'.json'
+  a.href=url
+  document.body.append(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),20000)
+}
+el('import').onclick=()=>el('upload').click()
+el('upload').onchange=async()=>{
+  const file=el('upload').files[0]
+  if(!file)return
+  cancelImport()
+  const token=stamp
+  try{
+    if(!file.size||file.size>maxJson)throw Error('文件为空或超过 1.5 MiB。')
+    const content=await file.text()
+    if(!archive.open||token!==stamp)return
+    pending=db.preview(content)
+    if(!pending.adds&&!pending.replaced){pending=null;message('备份中的记录和本机一致。');return}
+    txt('mergeInfo','共 '+pending.total+' 条记录，将新增 '+pending.adds+' 条，替换 '+pending.replaced+' 条。')
+    el('replace').hidden=!pending.replaced
+    el('replace').querySelector('span').textContent='我确认替换这 '+pending.replaced+' 条不同的记录'
+    el('commit').disabled=!!pending.replaced
+    el('merge').hidden=false
+    el('import').disabled=true
+    el('undo').hidden=true
+    el('cancelImport').focus()
+  }catch(err){if(token===stamp)message(err.message||'读取失败，请重新选择文件。')}
+}
+el('allow').onchange=()=>{el('commit').disabled=!!pending?.replaced&&!el('allow').checked}
+el('cancelImport').onclick=cancelImport
+el('commit').onclick=()=>{
+  if(!pending)return
+  try{
+    pending.apply(el('allow').checked)
+    cancelImport();showLibrary();filterBy(filter)
+    message('记录已合并。在下次编辑或关闭页面之前可撤销本次导入。')
+  }catch(err){message(err.message)}
+}
+el('undo').onclick=()=>{
+  db.undo()
+  cancelImport();showLibrary();filterBy(filter);message('已恢复到导入前的记录。')
+}
+function help(){openDialog(guide)}
+el('help').onclick=help
+el('credits').onclick=help
+const origins=[
+ 'ARC LAB 4.2 · 采尔马特。三条线路、32 个弯、154 个模拟时刻、616 张实时三维引擎截图。站房及地形来自测绘资料，运动、雪面修整和天气为教学复原。',
+ '© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright',
+ credits.terrain,credits.pose,
+ '领滑参考了 A1 的相对动作变化，结合时间重映射、装备接触与关节约束生成示范，未采集用户的人体动作。',credits.license,
+]
+for(const content of origins){
+  const p=document.createElement('p');p.textContent=content;el('sources').append(p)
+}
+window.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing||archive.open||guide.open||
+    e.target.closest('input,textarea,select,[contenteditable]'))return
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault()
+    const sign=e.key==='ArrowLeft'?-1:1
+    if(e.shiftKey)skipTurn(sign)
+    else shift(sign)
+  }else if(/^[1-5]$/.test(e.key)){
+    e.preventDefault();chooseCamera(cameras[Number(e.key)-1])
+  }else if(e.key.toLowerCase()==='f'){
+    e.preventDefault();if(!e.repeat){if(large.open)large.close();else openImage()}
+  }
+})
+restoreHash()
+render()
+</script>
+</body>
+</html>
